@@ -15,7 +15,7 @@ const status = document.getElementById("status");
 let width = 16;
 let height = 16;
 let cellSize = 22;
-let pixels = Array(width * height).fill(null);
+let pixels = Array(width * height).fill("#000000");
 
 let currentTool = "pen";
 let isDrawing = false;

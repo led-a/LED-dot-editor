@@ -440,15 +440,11 @@ document.getElementById("savePngBtn").addEventListener("click", () => {
         const color = pixels[i];
         const offset = i * 4;
 
-        if (color) {
-            const hex = color.replace("#", "");
+        const hex = (color || "#000000").replace("#", "");
             imageData.data[offset] = parseInt(hex.substring(0, 2), 16);
             imageData.data[offset + 1] = parseInt(hex.substring(2, 4), 16);
             imageData.data[offset + 2] = parseInt(hex.substring(4, 6), 16);
             imageData.data[offset + 3] = 255;
-        } else {
-            imageData.data[offset + 3] = 0;
-        }
     }
 
     exportCtx.putImageData(imageData, 0, 0);
@@ -519,7 +515,7 @@ pngInput.addEventListener("change", event => {
             const a = imageData.data[i + 3];
 
             if (a === 0) {
-                newPixels.push(null);
+                newPixels.push("#000000");
             } else {
                 const hex = [r, g, b]
                     .map(value => value.toString(16).padStart(2, "0"))

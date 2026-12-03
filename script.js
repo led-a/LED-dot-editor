@@ -11,6 +11,8 @@ const zoomValue = document.getElementById("zoomValue");
 const undoBtn = document.getElementById("undoBtn");
 const redoBtn = document.getElementById("redoBtn");
 const status = document.getElementById("status");
+const colorInput2 = document.getElementById("colorInput2");
+const useColor2Checkbox = document.getElementById("useColor2");
 
 let width = 16;
 let height = 16;
@@ -102,7 +104,9 @@ return y * width + x;
 }
 
 function getColor() {
-return colorInput.value;
+    return useColor2Checkbox.checked
+        ? colorInput2.value
+        : colorInput.value;
 }
 
 function render() {

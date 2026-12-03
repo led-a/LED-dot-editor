@@ -55,6 +55,23 @@
 <span id="zoomValue">22px</span>
 </section>
 <div class="status" id="status">ペン：タップまたはドラッグで点を描画</div>
+<section class="coordinate-panel">
+    <div class="coordinate-header">
+        <div class="coordinate-title-group">
+            <strong id="coordinateTitle">描画した座標</strong>
+            <span id="coordinateCount">0点</span>
+        </div>
+        <button type="button" id="copyCoordinatesBtn" class="coordinate-copy-btn">
+            座標をコピー
+        </button>
+    </div>
+    <textarea
+        id="coordinateOutput"
+        readonly
+        rows="5"
+        placeholder="ドットを描画すると、ここに座標が表示されます"
+    ></textarea>
+</section>
 <section class="canvas-section">
 <div id="canvasViewport">
 <canvas id="dotCanvas"></canvas>

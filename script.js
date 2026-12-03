@@ -196,9 +196,11 @@ return { x, y };
 }
 
 function setPixel(x, y, color = getColor()) {
-if (x < 0 || x >= width || y < 0 || y >= height) return;
-
-pixels[indexOf(x, y)] = color;
+    if (x < 0 || x >= width || y < 0 || y >= height) return;
+    pixels[indexOf(x, y)] = color;
+    if (isDrawing) {
+        drawnCoordinates.add(`${x},${y}`);
+    }
 }
 
 function drawLine(from, to) {
@@ -234,42 +236,42 @@ y0 += sy;
 }
 
 function floodFill(startX, startY) {
-const newColor = getColor();
-const startIndex = indexOf(startX, startY);
-const targetColor = pixels[startIndex];
-
-if (targetColor === newColor) return;
-
-const before = getSnapshot();
-const stack = [[startX, startY]];
-
-while (stack.length > 0) {
-const [x, y] = stack.pop();
-
-if (x < 0 || x >= width || y < 0 || y >= height) {
-continue;
-}
-
-const index = indexOf(x, y);
-
-if (pixels[index] !== targetColor) {
-continue;
-}
-
-pixels[index] = newColor;
-
-stack.push(
-[x + 1, y],
-[x - 1, y],
-[x, y + 1],
-[x, y - 1]
-);
-}
-
-if (hasChanged(before)) {
-saveHistory(before);
-render();
-}
+    const newColor = getColor();
+    const startIndex = indexOf(startX, startY);
+    const targetColor = pixels[startIndex];
+    if (targetColor === newColor) {
+        showCoordinates([], "塗りつぶし（変更なし）");
+        return;
+    }
+    const before = getSnapshot();
+    const stack = [[startX, startY]];
+    const filledCoordinates = [];
+    while (stack.length > 0) {
+        const [x, y] = stack.pop();
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            continue;
+        }
+        const index = indexOf(x, y);
+        if (pixels[index] !== targetColor) {
+            continue;
+        }
+        pixels[index] = newColor;
+        filledCoordinates.push(`${x},${y}`);
+        stack.push(
+            [x + 1, y],
+            [x - 1, y],
+            [x, y + 1],
+            [x, y - 1]
+        );
+    }
+    if (hasChanged(before)) {
+        saveHistory(before);
+        render();
+    }
+    showCoordinates(
+        filledCoordinates,
+        "塗りつぶしで塗った座標"
+    );
 }
 
 function drawRectangle(from, to) {
@@ -286,23 +288,27 @@ setPixel(x, y);
 }
 
 function finishDrawing() {
-if (!isDrawing) return;
+    if (!isDrawing) return;
+    if (currentTool === "rect" && rectStart && rectEnd) {
+        drawRectangle(rectStart, rectEnd);
+    }
+    if (drawnCoordinates.size > 0) {
+        const title = currentTool === "rect"
+            ? "四角形で塗った座標"
+            : "ペンで描いた座標";
 
-if (currentTool === "rect" && rectStart && rectEnd) {
-drawRectangle(rectStart, rectEnd);
-}
-
-if (startSnapshot && hasChanged(startSnapshot)) {
-saveHistory(startSnapshot);
-}
-
-isDrawing = false;
-startSnapshot = null;
-lastCell = null;
-rectStart = null;
-rectEnd = null;
-
-render();
+        showCoordinates([...drawnCoordinates], title);
+    }
+    if (startSnapshot && hasChanged(startSnapshot)) {
+        saveHistory(startSnapshot);
+    }
+    isDrawing = false;
+    startSnapshot = null;
+    lastCell = null;
+    rectStart = null;
+    rectEnd = null;
+    drawnCoordinates.clear();
+    render();
 }
 
 canvas.addEventListener("pointerdown", event => {
@@ -321,6 +327,7 @@ return;
 isDrawing = true;
 startSnapshot = getSnapshot();
 lastCell = cell;
+drawnCoordinates.clear();
 
 canvas.setPointerCapture(event.pointerId);
 
@@ -612,4 +619,23 @@ pngInput.addEventListener("change", event => {
     };
 
     image.src = url;
+});
+copyCoordinatesBtn.addEventListener("click", async () => {
+    const text = coordinateOutput.value;
+    if (!text) {
+        status.textContent = "コピーする座標がありません";
+        return;
+    }
+    try {
+        if (!navigator.clipboard?.writeText) {
+            throw new Error("Clipboard API unavailable");
+        }
+        await navigator.clipboard.writeText(text);
+        status.textContent = "座標をコピーしました";
+    } catch (error) {
+        coordinateOutput.focus();
+        coordinateOutput.select();
+        status.textContent =
+            "座標を選択しました。コピーしてください";
+    }
 });

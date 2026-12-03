@@ -1,1 +1,57 @@
-
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f5f7f8">
+<title>LEDドットエディタ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>LEDドットエディタ</h1>
+</header>
+<main>
+<section class="toolbar">
+<div class="tool-buttons">
+<button class="tool active" data-tool="pen">✏️ ペン</button>
+<button class="tool" data-tool="fill">🪣 塗りつぶし</button>
+<button class="tool" data-tool="rect">▧ 四角形</button>
+</div>
+<div class="history-buttons">
+<button id="undoBtn" disabled>↩️</button>
+<button id="redoBtn" disabled>↪️</button>
+</div>
+</section>
+<section class="settings">
+<div class="setting-group">
+<label for="colorInput">描画色</label>
+<input type="color" id="colorInput" value="#ffffff">
+</div>
+<div class="setting-group">
+<label for="widthInput">幅</label>
+<input type="number" id="widthInput" min="1" max="256" value="16">
+<span>ドット</span>
+</div>
+<div class="setting-group">
+<label for="heightInput">高さ</label>
+<input type="number" id="heightInput" min="1" max="256" value="16">
+<span>ドット</span>
+</div>
+<button id="resizeBtn" class="apply-btn">サイズ変更</button>
+</section>
+<section class="zoom-section">
+<label for="zoomInput">表示倍率</label>
+<input type="range" id="zoomInput" min="8" max="40" value="22">
+<span id="zoomValue">22px</span>
+</section>
+<div class="status" id="status">ペン：タップまたはドラッグで点を描画</div>
+<section class="canvas-section">
+<div id="canvasViewport">
+<canvas id="dotCanvas"></canvas>
+</div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

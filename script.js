@@ -11,6 +11,10 @@ const zoomValue = document.getElementById("zoomValue");
 const undoBtn = document.getElementById("undoBtn");
 const redoBtn = document.getElementById("redoBtn");
 const status = document.getElementById("status");
+const coordinateTitle = document.getElementById("coordinateTitle");
+const coordinateCount = document.getElementById("coordinateCount");
+const coordinateOutput = document.getElementById("coordinateOutput");
+const copyCoordinatesBtn = document.getElementById("copyCoordinatesBtn");
 const colorInput2 = document.getElementById("colorInput2");
 const useColor2Checkbox = document.getElementById("useColor2");
 
@@ -28,6 +32,7 @@ let rectEnd = null;
 
 let undoStack = [];
 let redoStack = [];
+let drawnCoordinates = new Set();
 const MAX_HISTORY = 60;
 
 const toolMessages = {
@@ -101,6 +106,26 @@ redoBtn.addEventListener("click", redo);
 
 function indexOf(x, y) {
 return y * width + x;
+}
+function showCoordinates(coordinates, title) {
+    const sorted = [...coordinates]
+        .map(value => {
+            const [x, y] = value.split(",").map(Number);
+            return { x, y };
+        })
+        .sort((a, b) => a.y - b.y || a.x - b.x);
+    const coordinateTexts = sorted.map(
+        point => `(${point.x}, ${point.y})`
+    );
+    const lines = [];
+    for (let i = 0; i < coordinateTexts.length; i += 8) {
+        lines.push(
+            coordinateTexts.slice(i, i + 8).join("  ")
+        );
+    }
+    coordinateTitle.textContent = title;
+    coordinateCount.textContent = `${sorted.length}点`;
+    coordinateOutput.value = lines.join("\n");
 }
 
 function getColor() {

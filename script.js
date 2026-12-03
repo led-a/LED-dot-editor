@@ -458,3 +458,99 @@ document.getElementById("savePngBtn").addEventListener("click", () => {
     link.href = exportCanvas.toDataURL("image/png");
     link.click();
 });
+
+const pngInput = document.getElementById("pngInput");
+const loadPngBtn = document.getElementById("loadPngBtn");
+
+loadPngBtn.addEventListener("click", () => {
+    pngInput.click();
+});
+
+pngInput.addEventListener("change", event => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (file.type !== "image/png") {
+        status.textContent = "PNGファイルを選択してください";
+        return;
+    }
+
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+
+    image.onload = () => {
+        const newWidth = image.naturalWidth;
+        const newHeight = image.naturalHeight;
+
+        if (
+            newWidth < 1 ||
+            newHeight < 1 ||
+            newWidth > 256 ||
+            newHeight > 256 ||
+            newWidth * newHeight > 32768
+        ) {
+            status.textContent = "画像サイズは幅・高さ256ドット以内にしてください";
+            URL.revokeObjectURL(url);
+            return;
+        }
+
+        const before = getSnapshot();
+
+        const tempCanvas = document.createElement("canvas");
+        tempCanvas.width = newWidth;
+        tempCanvas.height = newHeight;
+
+        const tempCtx = tempCanvas.getContext("2d", {
+            willReadFrequently: true
+        });
+
+        tempCtx.drawImage(image, 0, 0);
+
+        const imageData = tempCtx.getImageData(
+            0, 0, newWidth, newHeight
+        );
+
+        const newPixels = [];
+
+        for (let i = 0; i < imageData.data.length; i += 4) {
+            const r = imageData.data[i];
+            const g = imageData.data[i + 1];
+            const b = imageData.data[i + 2];
+            const a = imageData.data[i + 3];
+
+            if (a === 0) {
+                newPixels.push(null);
+            } else {
+                const hex = [r, g, b]
+                    .map(value => value.toString(16).padStart(2, "0"))
+                    .join("");
+
+                newPixels.push("#" + hex);
+            }
+        }
+
+        width = newWidth;
+        height = newHeight;
+        pixels = newPixels;
+
+        widthInput.value = width;
+        heightInput.value = height;
+
+        saveHistory(before);
+        render();
+
+        status.textContent =
+            `${width} × ${height} ドットのPNGを読み込みました`;
+
+        URL.revokeObjectURL(url);
+        pngInput.value = "";
+    };
+
+    image.onerror = () => {
+        status.textContent = "PNG画像を読み込めませんでした";
+        URL.revokeObjectURL(url);
+        pngInput.value = "";
+    };
+
+    image.src = url;
+});

@@ -433,26 +433,60 @@ document.getElementById("savePngBtn").addEventListener("click", () => {
     const exportCanvas = document.createElement("canvas");
     exportCanvas.width = width;
     exportCanvas.height = height;
+
     const exportCtx = exportCanvas.getContext("2d");
     const imageData = exportCtx.createImageData(width, height);
 
     for (let i = 0; i < pixels.length; i++) {
-        const color = pixels[i];
+        const color = pixels[i] || "#000000";
+        const hex = color.replace("#", "");
         const offset = i * 4;
 
-        const hex = (color || "#000000").replace("#", "");
-            imageData.data[offset] = parseInt(hex.substring(0, 2), 16);
-            imageData.data[offset + 1] = parseInt(hex.substring(2, 4), 16);
-            imageData.data[offset + 2] = parseInt(hex.substring(4, 6), 16);
-            imageData.data[offset + 3] = 255;
+        imageData.data[offset] = parseInt(hex.substring(0, 2), 16);
+        imageData.data[offset + 1] = parseInt(hex.substring(2, 4), 16);
+        imageData.data[offset + 2] = parseInt(hex.substring(4, 6), 16);
+        imageData.data[offset + 3] = 255;
     }
 
     exportCtx.putImageData(imageData, 0, 0);
 
-    const link = document.createElement("a");
-    link.download = `led-${width}x${height}.png`;
-    link.href = exportCanvas.toDataURL("image/png");
-    link.click();
+    const fileName = `led-${width}x${height}.png`;
+    const dataUrl = exportCanvas.toDataURL("image/png");
+
+    const binary = atob(dataUrl.split(",")[1]);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+
+    const file = new File([bytes], fileName, {
+        type: "image/png"
+    });
+
+    if (
+        navigator.share &&
+        navigator.canShare &&
+        navigator.canShare({ files: [file] })
+    ) {
+        navigator.share({
+            files: [file],
+            title: "LEDドット絵"
+        }).then(() => {
+            status.textContent = "共有しました";
+        }).catch(error => {
+            if (error.name !== "AbortError") {
+                status.textContent = "共有できませんでした";
+            }
+        });
+    } else {
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = fileName;
+        link.click();
+
+        status.textContent = "PNGを出力しました";
+    }
 });
 
 const pngInput = document.getElementById("pngInput");

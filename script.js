@@ -429,3 +429,32 @@ redo();
 
 render();
 updateHistoryButtons();
+document.getElementById("savePngBtn").addEventListener("click", () => {
+    const exportCanvas = document.createElement("canvas");
+    exportCanvas.width = width;
+    exportCanvas.height = height;
+    const exportCtx = exportCanvas.getContext("2d");
+    const imageData = exportCtx.createImageData(width, height);
+
+    for (let i = 0; i < pixels.length; i++) {
+        const color = pixels[i];
+        const offset = i * 4;
+
+        if (color) {
+            const hex = color.replace("#", "");
+            imageData.data[offset] = parseInt(hex.substring(0, 2), 16);
+            imageData.data[offset + 1] = parseInt(hex.substring(2, 4), 16);
+            imageData.data[offset + 2] = parseInt(hex.substring(4, 6), 16);
+            imageData.data[offset + 3] = 255;
+        } else {
+            imageData.data[offset + 3] = 0;
+        }
+    }
+
+    exportCtx.putImageData(imageData, 0, 0);
+
+    const link = document.createElement("a");
+    link.download = `led-${width}x${height}.png`;
+    link.href = exportCanvas.toDataURL("image/png");
+    link.click();
+});

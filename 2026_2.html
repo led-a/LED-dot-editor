@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保健体育 2学期期末考査 ノート＆記述対策</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #faf8f4;
+            color: #2c2925;
+        }
+        /* 蛍光ペン風の控えめな下線 */
+        .marker-yellow {
+            background: linear-gradient(transparent 62%, #f4e6a4 62%);
+            font-weight: 700;
+            padding: 0 2px;
+        }
+        .marker-green {
+            background: linear-gradient(transparent 62%, #d5e8d4 62%);
+            font-weight: 700;
+            padding: 0 2px;
+        }
+        /* 赤シート機能 */
+        .red-sheet-word {
+            color: #b83b3b;
+            font-weight: 700;
+            border-bottom: 1.5px dashed #d68a8a;
+            padding: 0 4px;
+            border-radius: 2px;
+            cursor: pointer;
+            display: inline-block;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        body.red-sheet-active .red-sheet-word {
+            background-color: #b83b3b;
+            color: transparent;
+            border-bottom-color: #b83b3b;
+            user-select: none;
+        }
+        body.red-sheet-active .red-sheet-word.peek {
+            background-color: #f6e3e3;
+            color: #b83b3b;
+        }
+        /* フラッシュカード反転 */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        /* スクロールバー非表示 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#ebe4d5] selection:text-[#2c2925] pb-24">
+
+    <!-- ヘッダー（シンプル・ノート風） -->
+    <header class="bg-[#fffdf9] border-b border-[#e2dcd0] sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <p class="text-[11px] font-bold tracking-wider text-[#787165]">2026年度 2学期期末考査 対策ノート</p>
+                <h1 class="text-base sm:text-lg font-bold text-[#2c2925] tracking-tight">保健体育 要点まとめ＆記述トレーニング</h1>
+            </div>
+
+            <!-- 赤シート切り替え（赤シートタブ時のみ表示） -->
+            <div id="red-sheet-control" class="hidden items-center">
+                <button id="toggle-red-sheet" onclick="toggleRedSheet()" class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-md border border-[#b83b3b] text-[#b83b3b] bg-[#fffdf9] hover:bg-[#f9efef] transition">
+                    <span id="red-sheet-label">赤シート：OFF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- タブナビゲーション -->
+        <nav class="bg-[#f4f0e6] border-t border-[#e2dcd0]">
+            <div class="max-w-4xl mx-auto px-2 flex overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('notebook')" id="tab-notebook" class="nav-tab flex-1 min-w-[110px] py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-[#2c2925] text-[#2c2925] transition">
+                    1. 講義ノート
+                </button>
+                <button onclick="switchTab('essay')" id="tab-essay" class="nav-tab flex-1 min-w-[125px] py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#787165] hover:text-[#2c2925] transition">
+                    2. 記述トレーニング
+                </button>
+                <button onclick="switchTab('redsheet')" id="tab-redsheet" class="nav-tab flex-1 min-w-[110px] py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#787165] hover:text-[#2c2925] transition">
+                    3. 赤シート暗記
+                </button>
+                <button onclick="switchTab('flashcard')" id="tab-flashcard" class="nav-tab flex-1 min-w-[100px] py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#787165] hover:text-[#2c2925] transition">
+                    4. 一問一答
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab flex-1 min-w-[120px] py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#787165] hover:text-[#2c2925] transition">
+                    5. 4択＆数値確認
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-4xl mx-auto px-4 pt-6">
+
+        <!-- ========================================================= -->
+        <!-- 1. 講義ノート（要点まとめ＋詳細アコーディオン）            -->
+        <!-- ========================================================= -->
+        <section id="view-notebook" class="mode-view space-y-5">
+            <div class="bg-[#fffdf9] p-4 sm:p-5 rounded-lg border border-[#e2dcd0] space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-bold text-[#2c2925]">講義ノート（全4単元 要点まとめ）</h2>
+                        <p class="text-xs text-[#5c564c] mt-0.5">まずは各単元の超要点で全体像をつかみ、必要な単元だけ「詳細を表示」を開いて確認できます。</p>
+                    </div>
+                    <button id="toggle-all-notes-btn" onclick="toggleAllNoteDetails()" class="text-xs font-bold px-3.5 py-1.5 rounded border border-[#2c2925] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0] transition">
+                        すべての詳細を一括で開く ▼
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1 text-xs">
+                    <a href="#nb-unit1" class="px-3 py-1 rounded border border-[#d6cfc2] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0]">第1章：医薬品</a>
+                    <a href="#nb-unit2" class="px-3 py-1 rounded border border-[#d6cfc2] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0]">第2章：環境への適応</a>
+                    <a href="#nb-unit3" class="px-3 py-1 rounded border border-[#d6cfc2] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0]">第3章：快適な環境</a>
+                    <a href="#nb-unit4" class="px-3 py-1 rounded border border-[#d6cfc2] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0]">第4章：空気の汚染と換気</a>
+                </div>
+            </div>
+
+            <!-- 第1章 -->
+            <article id="nb-unit1" class="bg-[#fffdf9] rounded-lg border border-[#e2dcd0] overflow-hidden scroll-mt-28">
+                <div class="bg-[#f4f0e6] border-b border-[#e2dcd0] px-5 py-3 flex items-center justify-between">
+                    <h3 class="text-base sm:text-lg font-bold text-[#2c2925]">第1章：医薬品の正しい使い方とアンチ・ドーピング</h3>
+                    <span class="text-xs text-[#787165]">P.1〜10</span>
+                </div>
+
+                <!-- デフォルト表示：超要点まとめ -->
+                <div class="p-5 space-y-3.5 text-sm leading-relaxed text-[#2c2925]">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="font-bold text-[#787165]">必出語句：</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">自然治癒力</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">主作用・副作用</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">血中濃度</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">TUE（治療使用特例）</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">Enhanced Games</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-[#2c2925]">
+                        <li>医薬品は<span class="marker-yellow">自然治癒力</span>を助け、「症状緩和・原因除去・予防・検査診断・悪化防止」の5つの役割を持つ。</li>
+                        <li>1つの薬の中に好ましい働き（<span class="marker-yellow">主作用</span>）と好ましくない働き（<span class="marker-yellow">副作用</span>）が同時に含まれる。</li>
+                        <li>溶ける場所や効く時間を工夫して加工されているため、<strong>錠剤を砕いたりカプセルを開けたりしてはいけない</strong>。</li>
+                        <li>効き目は体内の<span class="marker-yellow">血中濃度</span>で決まる（多すぎると危険・少なすぎると無効）ため、1日の量と回数が決まっている。</li>
+                        <li>アスリートは禁止物質を確認し、やむを得ず使う場合は<strong>TUE（治療使用特例）</strong>を申請する。</li>
+                    </ul>
+                    <div class="pt-1">
+                        <button onclick="toggleNoteDetail(1)" id="note-btn-1" class="text-xs font-bold px-3.5 py-2 rounded border border-[#d6cfc2] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0] transition">
+                            詳細を表示（5つの役割表・図解解説・記述の狙い目） ▼
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 折りたたみ詳細コンテンツ -->
+                <div id="note-detail-1" class="hidden border-t border-[#e2dcd0] bg-[#fcfaf5] p-5 sm:p-6 space-y-6 text-sm sm:text-base leading-relaxed text-[#2c2925]">
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">1. 医薬品の本質と5つの役割</h4>
+                        <p class="mb-3">人間の体には、もともと病気やけがを治そうとする力である<span class="marker-yellow">自然治癒力</span>が備わっています。医薬品は自然治癒力を助けるために使われ、次の5つの役割があります。</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm border-collapse border border-[#d6cfc2] bg-[#fffdf9]">
+                                <thead class="bg-[#f4f0e6]">
+                                    <tr>
+                                        <th class="border border-[#d6cfc2] p-2 text-left">5つの役割</th>
+                                        <th class="border border-[#d6cfc2] p-2 text-left">具体的な働き</th>
+                                        <th class="border border-[#d6cfc2] p-2 text-left">代表的な例</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">① 症状をやわらげる</td>
+                                        <td class="border border-[#d6cfc2] p-2">発熱や痛みなどを軽減する</td>
+                                        <td class="border border-[#d6cfc2] p-2">解熱鎮痛薬</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">② 原因を取り除く</td>
+                                        <td class="border border-[#d6cfc2] p-2">病気の原因となる細菌などに作用する</td>
+                                        <td class="border border-[#d6cfc2] p-2">抗菌薬（クラビット、サワシリン等）</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">③ 予防する</td>
+                                        <td class="border border-[#d6cfc2] p-2">病気になることを防ぐ</td>
+                                        <td class="border border-[#d6cfc2] p-2">ワクチン</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">④ 検査・診断する</td>
+                                        <td class="border border-[#d6cfc2] p-2">病気の有無や状態を調べる</td>
+                                        <td class="border border-[#d6cfc2] p-2">検査・診断薬</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">⑤ 悪化を防ぐ</td>
+                                        <td class="border border-[#d6cfc2] p-2">ウイルスの増殖などを抑える</td>
+                                        <td class="border border-[#d6cfc2] p-2">抗ウイルス薬（タミフル、ゾフルーザ等）</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">2. 主作用と副作用・薬の「形」と「血中濃度」</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>主作用と副作用：</strong>本来の目的に合った好ましい働きを<span class="marker-yellow">主作用</span>、本来の目的から外れた好ましくない働きを<span class="marker-yellow">副作用</span>といい、<strong>同じ1つの薬の中に望ましい働きと望ましくない働きが同時に含まれています</strong>。</li>
+                            <li><strong>3つの剤形：</strong>口から飲む<strong>内用剤</strong>（錠剤・カプセル剤・散剤・顆粒剤・シロップ剤）、皮膚や粘膜に使う<strong>外用剤</strong>（軟膏剤・クリーム剤・ローション剤・貼付剤・坐剤・点眼剤）、注射針で直接入れる<strong>注射剤</strong>（注射・点滴）がある。</li>
+                            <li><strong>薬の形（構造）の意味：</strong>医薬品は最大の効果を発揮させるため、<strong>溶ける場所・効き始める時間・効果が続く時間</strong>が考えられて加工されている（例：1錠の中に胃で吸収される成分と、腸で溶ける膜に包まれて腸で吸収される成分の2層構造を持つ錠剤）。そのため、<span class="marker-green">錠剤をくだいたりカプセルを開けたりして形を変えて使うと、効果が損なわれたり害になったりする</span>。</li>
+                            <li><strong>量と回数・血中濃度：</strong>医薬品の効き目は体内の医薬品の量（<span class="marker-yellow">血中濃度</span>）で決まる。多く用いると「危険な範囲」に入り、少ないと「効き目があらわれない範囲」になって効果がない。そのため、つねに効き目が一定に保たれるよう1日の量と回数が決まっている。</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">3. アスリートとアンチ・ドーピング</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>一般の人との違い：</strong>一般の人は症状を抑えるために有効な薬を適切に使用すればよいが、アスリートは<strong>競技規則上、使用が禁止・制限されている成分が含まれていないか</strong>まで確認する必要がある（WADA / JADA）。</li>
+                            <li><strong>治療使用特例（TUE）：</strong>禁止物質であっても、治療上どうしても使用する必要がある場合は、申請手続きにより使用が認められる制度。</li>
+                            <li><strong>市販薬・ジェネリックの注意点：</strong>ジェネリック医薬品（後発医薬品）は先発医薬品と同等の有効成分を含有するため基本的に使用可能だが、市販薬は頭に「新」がついたり語尾に会社名・アルファベットがついたりするだけで成分が異なる場合があるため、<strong>名前全体の完全一致</strong>を確認する。また、ビタミン剤でも外国製品や滋養強壮保健薬は禁止物質を含む危険があるため使用しないほうが賢明である。（※インスリンや利尿薬との配合薬は禁止。鉄剤の静脈内注射は鉄過剰のリスクが高い。）</li>
+                            <li><strong>Enhanced Games（エンハンスト・ゲームズ）：</strong>2026年ラスベガス開催予定の、薬物によるパフォーマンス向上（ドーピング）を認める実在の競技大会。
+                                <br>・<strong>賛成側：</strong>①自分の身体について自分で決める権利がある、②医学的管理の下で行う方が隠れて使用するより安全、③全員に同じ条件を与えるなら公平、④人間の身体能力の限界を追求する新しいスポーツになり得る。
+                                <br>・<strong>反対側：</strong>①健康被害の危険がある、②勝つためには使用せざるを得ない状況になり得る、③若い選手への影響がある、④医学的管理をしてもリスクをゼロにはできない。
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-[#f4f0e6] border-l-4 border-[#b83b3b] p-3.5 text-xs sm:text-sm space-y-1">
+                        <p class="font-bold text-[#b83b3b]">記述テストで狙われる論点（第1章）</p>
+                        <p>・錠剤を砕いてはいけない理由 → 溶ける場所や効き始める時間が変わり、効果が損なわれたり害になったりするから。</p>
+                        <p>・1日の量と回数が決まっている理由 → 血中濃度を「効き目があらわれる範囲」に一定に保つため。</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 第2章 -->
+            <article id="nb-unit2" class="bg-[#fffdf9] rounded-lg border border-[#e2dcd0] overflow-hidden scroll-mt-28">
+                <div class="bg-[#f4f0e6] border-b border-[#e2dcd0] px-5 py-3 flex items-center justify-between">
+                    <h3 class="text-base sm:text-lg font-bold text-[#2c2925]">第2章：環境の変化への体の適応と限界</h3>
+                    <span class="text-xs text-[#787165]">P.11〜21</span>
+                </div>
+
+                <!-- デフォルト表示：超要点まとめ -->
+                <div class="p-5 space-y-3.5 text-sm leading-relaxed text-[#2c2925]">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="font-bold text-[#787165]">必出語句：</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">ホメオスタシス（恒常性）</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">36.5℃</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">赤血球・ヘモグロビン</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">高地肺水腫・脳浮腫</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">熱中症／凍傷・低体温症</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-[#2c2925]">
+                        <li>環境が変わっても体温を約<span class="marker-yellow">36.5℃</span>前後に一定に保つ働きを<span class="marker-yellow">ホメオスタシス（恒常性）</span>という。</li>
+                        <li><strong>暑いとき</strong>は「皮膚の血管拡張＋汗の蒸発」で熱を逃がし、<strong>寒いとき</strong>は「皮膚の血管収縮＋筋肉の収縮（ふるえ）」で熱を保つ・つくる。</li>
+                        <li>子どもは発汗機能が<strong>未発達</strong>、高齢者は<strong>低下</strong>しているため熱中症になりやすい。</li>
+                        <li>高地では直後に「呼吸数・心拍数増加」、生活を続けると「<span class="marker-yellow">赤血球・ヘモグロビン増加</span>」で適応する。高山病を発症したら<strong>薬に頼らずすぐ低地へ降りる</strong>。</li>
+                    </ul>
+                    <div class="pt-1">
+                        <button onclick="toggleNoteDetail(2)" id="note-btn-2" class="text-xs font-bold px-3.5 py-2 rounded border border-[#d6cfc2] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0] transition">
+                            詳細を表示（体温調節対比・高山病の予防と対処・環境工夫） ▼
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 折りたたみ詳細コンテンツ -->
+                <div id="note-detail-2" class="hidden border-t border-[#e2dcd0] bg-[#fcfaf5] p-5 sm:p-6 space-y-6 text-sm sm:text-base leading-relaxed text-[#2c2925]">
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">1. 体温調節機能とホメオスタシス（恒常性）</h4>
+                        <p class="mb-3">環境の変化に体の状態をあわせる働きを<span class="marker-yellow">適応</span>、その力を<strong>適応能力</strong>という。また、気温が変化しても体の中の状態（体温は約<span class="marker-yellow">36.5℃</span>前後）を一定に保つ働きを<span class="marker-yellow">ホメオスタシス（恒常性）</span>という。</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="border border-[#d6cfc2] bg-[#fffdf9] p-3.5 rounded">
+                                <p class="font-bold text-[#b83b3b] mb-1">暑いとき（体温を下げる働き）</p>
+                                <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+                                    <li><strong>皮膚の血管が広がり</strong>、体の熱を体外に逃がす（顔が赤くなる理由）。</li>
+                                    <li><strong>汗が蒸発</strong>して、体の熱を奪う。</li>
+                                </ul>
+                            </div>
+                            <div class="border border-[#d6cfc2] bg-[#fffdf9] p-3.5 rounded">
+                                <p class="font-bold text-[#2c2925] mb-1">寒いとき（体温を上げる働き）</p>
+                                <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
+                                    <li><strong>皮膚の血管が収縮</strong>し、熱が逃げないようにする。</li>
+                                    <li><strong>筋肉が収縮（ふるえ）</strong>して、熱をつくる。</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-2.5 text-xs sm:text-sm text-[#5c564c]">※発汗機能には個人差・年齢差があり、<strong>子どもは発汗機能が未発達</strong>、<strong>高齢になると発汗機能が低下</strong>するため熱中症になりやすい。</p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">2. 高地への適応と高山病</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>高地への適応のしくみ：</strong>酸素の薄い高地へ行くと、まず取り込む酸素を増やすために<span class="marker-yellow">呼吸が速くなり</span>、体へ送る酸素の量を保つために<span class="marker-yellow">心拍数が増える</span>。さらに高地で生活を続けると、酸素の運搬能力を高めるために血液中の<span class="marker-yellow">赤血球・ヘモグロビンが増える</span>。</li>
+                            <li><strong>高山病とは：</strong>低地から高地へ急に移動したとき、低気圧・低酸素に体が順応できないことで起こる一連の症状。初期症状は頭痛・倦怠感・めまい・消化器症状（嘔気・食欲不振）・不眠（呼吸浅薄感）。重症化すると肺に水がたまる<span class="marker-green">高地肺水腫</span>や脳がむくむ<span class="marker-green">脳浮腫</span>になり、死に至ることもある。</li>
+                            <li><strong>予防と発症時の対応：</strong>①初日は十分に休養する、②ゆっくり歩き激しい運動を避ける、③水分を十分にとる、④食事は腹八分目にしアルコールを避ける、⑤必要に応じて予防薬（<strong>アセタゾラミド</strong>：医師の処方が必要）を内服する。ただし予防薬には高地への順応障害を少し遅延させる効果しかないため、<strong>発症したら薬に頼らずすぐに低地へ降りて速やかに治療を開始する</strong>。</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">3. 適応能力の限界と環境への工夫</h4>
+                        <p>適応能力には限界があり、気温が非常に高いと<strong>熱中症</strong>、非常に低いと<strong>凍傷・低体温症</strong>の危険がある。そのため、<strong>住まいの工夫</strong>（冷房・扇風機の利用、緑のカーテンやすだれで日光を遮る）や<strong>衣服の工夫</strong>（日傘や帽子の使用、吸汗・速乾素材の活用）で環境を整えることが大切である。</p>
+                    </div>
+
+                    <div class="bg-[#f4f0e6] border-l-4 border-[#b83b3b] p-3.5 text-xs sm:text-sm space-y-1">
+                        <p class="font-bold text-[#b83b3b]">記述テストで狙われる論点（第2章）</p>
+                        <p>・暑いときに顔が赤くなる理由 → 気温の変化に適応して、皮膚の血管が広がり体の熱を体外に逃がすため。</p>
+                        <p>・高地順応の2段階 → 直後は「呼吸数・心拍数の増加」、生活を続けると「赤血球・ヘモグロビンの増加」。</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 第3章 -->
+            <article id="nb-unit3" class="bg-[#fffdf9] rounded-lg border border-[#e2dcd0] overflow-hidden scroll-mt-28">
+                <div class="bg-[#f4f0e6] border-b border-[#e2dcd0] px-5 py-3 flex items-center justify-between">
+                    <h3 class="text-base sm:text-lg font-bold text-[#2c2925]">第3章：快適で能率のよい環境（体感温度・至適範囲）</h3>
+                    <span class="text-xs text-[#787165]">P.22〜29</span>
+                </div>
+
+                <!-- デフォルト表示：超要点まとめ -->
+                <div class="p-5 space-y-3.5 text-sm leading-relaxed text-[#2c2925]">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="font-bold text-[#787165]">必出語句：</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">SET*（標準有効温度）</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">WBGT（暑さ指数）</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">至適範囲</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">照度（ルクス）</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-[#2c2925]">
+                        <li>体感温度は<strong>環境側4要素</strong>（<span class="marker-yellow">気温・湿度・風速・放射</span>）と<strong>人間側2要素</strong>（<span class="marker-yellow">運動量［代謝量］・着衣量</span>）で決まる。</li>
+                        <li><strong>WBGT（暑さ指数）</strong>は熱中症予防指標で、<strong>31℃以上は運動原則中止</strong>、28〜31℃は厳重警戒（激しい運動中止）。</li>
+                        <li>学習の<span class="marker-yellow">至適範囲</span>は<strong>気温17〜28℃・湿度30〜80%・気流0.5m/秒以下</strong>。</li>
+                        <li>照度（ルクス）は使用中に<strong>下回らないよう維持すべき明るさ</strong>（教室・体育館<strong>300lx</strong>、図書閲覧室<strong>500lx</strong>、勉強机・製図室<strong>750lx</strong>）。</li>
+                    </ul>
+                    <div class="pt-1">
+                        <button onclick="toggleNoteDetail(3)" id="note-btn-3" class="text-xs font-bold px-3.5 py-2 rounded border border-[#d6cfc2] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0] transition">
+                            詳細を表示（SET*・WBGT指針表・場所別照度一覧・記述の狙い目） ▼
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 折りたたみ詳細コンテンツ -->
+                <div id="note-detail-3" class="hidden border-t border-[#e2dcd0] bg-[#fcfaf5] p-5 sm:p-6 space-y-6 text-sm sm:text-base leading-relaxed text-[#2c2925]">
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">1. 体感温度指標（6要素・SET*・WBGT）</h4>
+                        <ul class="list-disc pl-5 space-y-2 mb-3">
+                            <li><strong>体感温度を決める6要素：</strong>環境側の4要素（<span class="marker-yellow">気温・湿度・風速・放射</span>）と、人間側の2要素（<span class="marker-yellow">運動量［代謝量：met］・着衣量［clo］</span>）から計算される。</li>
+                            <li><strong>標準有効温度（SET*）：</strong>温熱的に同等な標準環境の気温（℃）で表す指標。日本の屋外では<strong>27.0℃</strong>で快適、28.4℃でやや快適、30.8℃でやや不快、32.1℃で不快、<strong>33.3℃</strong>で非常に不快とされる。</li>
+                            <li><strong>湿球黒球温度（WBGT / 暑さ指数）：</strong>暑熱環境での労働や運動時の熱中症予防措置に用いられる指標。</li>
+                        </ul>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm border-collapse border border-[#d6cfc2] bg-[#fffdf9]">
+                                <thead class="bg-[#f4f0e6]">
+                                    <tr>
+                                        <th class="border border-[#d6cfc2] p-2 text-left">WBGT（℃）</th>
+                                        <th class="border border-[#d6cfc2] p-2 text-left">運動に関する熱中症予防指針</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold text-[#b83b3b]">31℃以上（危険）</td>
+                                        <td class="border border-[#d6cfc2] p-2"><strong>運動は原則中止</strong>（特に子どもの場合は中止すべき）</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">28〜31℃（厳重警戒）</td>
+                                        <td class="border border-[#d6cfc2] p-2"><strong>激しい運動は中止</strong>（持久走など体温が上昇しやすい運動は避ける）</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">25〜28℃（警戒）</td>
+                                        <td class="border border-[#d6cfc2] p-2">積極的に休息・水分塩分補給（激しい運動では30分おきに休息）</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">21〜25℃（注意）</td>
+                                        <td class="border border-[#d6cfc2] p-2">積極的に水分・塩分補給（死亡事故発生の可能性あり）</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">21℃未満（ほぼ安全）</td>
+                                        <td class="border border-[#d6cfc2] p-2">適宜水分補給（市民マラソン等では発生するため注意）</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">2. 至適範囲（学習環境と明るさの基準）</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>至適範囲とは：</strong>それぞれの活動にとって快適で能率の良い範囲のこと。</li>
+                            <li><strong>学習する場合の至適範囲：</strong>気温 <span class="marker-yellow">17〜28℃</span>、湿度 <span class="marker-yellow">30〜80%</span>、気流 <span class="marker-yellow">0.5m/秒以下</span>。</li>
+                            <li><strong>明るさ（照度：ルクス）の基準：</strong>施設を使用している間に<strong>その値を下回らないように維持すべき明るさ</strong>を示す。視力の弱い人が作業する場合や精密な作業を行う場合は、照度を高くすることが望ましい。
+                                <br>・住居トイレ：75 lx ／ 昇降口・廊下・浴室：100 lx ／ 階段：150 lx ／ 学校トイレ・子ども部屋（ゲーム）：200 lx ／ <strong>教室・体育館・調理台・洗面台：300 lx</strong> ／ <strong>図書閲覧室・居間（読書）：500 lx</strong> ／ <strong>製図室・子ども部屋（勉強）：750 lx</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-[#f4f0e6] border-l-4 border-[#b83b3b] p-3.5 text-xs sm:text-sm space-y-1">
+                        <p class="font-bold text-[#b83b3b]">記述テストで狙われる論点（第3章）</p>
+                        <p>・照度基準の意味 → 施設を使用している間に「その値を下回らないよう維持すべき明るさ（最低基準）」を示す。</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 第4章 -->
+            <article id="nb-unit4" class="bg-[#fffdf9] rounded-lg border border-[#e2dcd0] overflow-hidden scroll-mt-28">
+                <div class="bg-[#f4f0e6] border-b border-[#e2dcd0] px-5 py-3 flex items-center justify-between">
+                    <h3 class="text-base sm:text-lg font-bold text-[#2c2925]">第4章：室内の空気の汚染と換気</h3>
+                    <span class="text-xs text-[#787165]">P.30〜43</span>
+                </div>
+
+                <!-- デフォルト表示：超要点まとめ -->
+                <div class="p-5 space-y-3.5 text-sm leading-relaxed text-[#2c2925]">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="font-bold text-[#787165]">必出語句：</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">1500ppm／1000ppm</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">不完全燃焼・一酸化炭素（CO）</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">シックハウス症候群</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">アスベスト</span>
+                        <span class="px-2 py-0.5 rounded bg-[#faf8f4] border border-[#d6cfc2] font-bold">対角線換気（約3回/時）</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-[#2c2925]">
+                        <li>呼吸により<strong>CO₂が増えると他の汚染物質も同時に増える</strong>ため、CO₂濃度は<span class="marker-green">空気の汚れを知る指標</span>になる（学校基準<strong>1500ppm以下</strong>／建築物衛生法<strong>1000ppm以下</strong>）。</li>
+                        <li>酸素不足の<span class="marker-yellow">不完全燃焼</span>で発生する<strong>一酸化炭素（CO）</strong>は、<strong>無色・無臭</strong>で気づきにくく、酸素より先に<strong>ヘモグロビンと強く結合</strong>するため猛毒（基準6ppm以下）。</li>
+                        <li>建物の<strong>気密性</strong>が高まり、建材から<span class="marker-yellow">ホルムアルデヒド</span>等が揮発して頭痛・めまいを起こすのが<strong>シックハウス症候群</strong>。</li>
+                        <li>換気の基本は<span class="marker-yellow">対角線</span>上の窓を開けること（中学校教室の換気回数目安は<strong>1時間に約3回</strong>）。</li>
+                    </ul>
+                    <div class="pt-1">
+                        <button onclick="toggleNoteDetail(4)" id="note-btn-4" class="text-xs font-bold px-3.5 py-2 rounded border border-[#d6cfc2] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0] transition">
+                            詳細を表示（吸気呼気・衛生基準表・CO濃度と症状・アスベスト） ▼
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 折りたたみ詳細コンテンツ -->
+                <div id="note-detail-4" class="hidden border-t border-[#e2dcd0] bg-[#fcfaf5] p-5 sm:p-6 space-y-6 text-sm sm:text-base leading-relaxed text-[#2c2925]">
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">1. 呼吸による空気の変化と二酸化炭素（CO₂）の基準</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>吸気と呼気：</strong>吸気（吸う息）は<strong>酸素約21%・二酸化炭素約0.04%</strong>、呼気（吐く息）は<strong>酸素約16%・二酸化炭素約4%</strong>。</li>
+                            <li><strong>CO₂が測られる理由：</strong>外気との入れ換えがない部屋では、人の呼吸によって二酸化炭素が増えると同時に他の汚染物質も増加するため、<span class="marker-green">二酸化炭素の濃度は「空気の汚れを知る指標」</span>になる。濃度が高くなると呼吸数・心拍数の増加、頭痛・めまい・耳鳴り・息苦しさ・疲労度上昇が起こる。</li>
+                            <li><strong>基準値：</strong>学校環境衛生基準は<span class="marker-yellow">1500ppm以下</span>、建築物衛生法（環境衛生管理基準）は<span class="marker-yellow">1000ppm以下</span>。</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">2. 不完全燃焼と一酸化炭素（CO）中毒</h4>
+                        <ul class="list-disc pl-5 space-y-2 mb-3">
+                            <li><strong>発生の仕組み：</strong>密閉空間などで酸素が不足した状態で物を燃やすと、炭素が酸素を奪い合う<span class="marker-yellow">不完全燃焼（2C + O₂ → 2CO）</span>が起き、猛毒の一酸化炭素（CO）が発生する。（例：室内での練炭使用、換気なしの石油ストーブ・ガス湯沸かし器使用、雪深い場所でのエンジンをかけたままの駐車による排気ガス逆流）</li>
+                            <li><strong>なぜ危険か：</strong>一酸化炭素は<span class="marker-green">無色・無臭で発生に気づきにくく、酸素よりも先にヘモグロビンと強く結合する</span>ため、全身が酸素欠乏となり死に至る危険がある（学校環境衛生基準は<strong>6ppm以下</strong>）。</li>
+                        </ul>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm border-collapse border border-[#d6cfc2] bg-[#fffdf9]">
+                                <thead class="bg-[#f4f0e6]">
+                                    <tr>
+                                        <th class="border border-[#d6cfc2] p-2 text-left">CO濃度（%）</th>
+                                        <th class="border border-[#d6cfc2] p-2 text-left">吸入時間</th>
+                                        <th class="border border-[#d6cfc2] p-2 text-left">体への影響</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">0.02〜0.03</td>
+                                        <td class="border border-[#d6cfc2] p-2">5〜6時間</td>
+                                        <td class="border border-[#d6cfc2] p-2">頭痛、耳鳴り</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">0.03〜0.06</td>
+                                        <td class="border border-[#d6cfc2] p-2">4〜5時間</td>
+                                        <td class="border border-[#d6cfc2] p-2">激しい頭痛、おう吐、やがて動けなくなる</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">0.07〜0.10</td>
+                                        <td class="border border-[#d6cfc2] p-2">3〜4時間</td>
+                                        <td class="border border-[#d6cfc2] p-2">脈拍数・呼吸数増加、やがて意識障害</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold">0.11〜0.15</td>
+                                        <td class="border border-[#d6cfc2] p-2">1.5〜3時間</td>
+                                        <td class="border border-[#d6cfc2] p-2">けいれんをともなったこん睡、意識障害</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold text-[#b83b3b]">0.16〜0.30</td>
+                                        <td class="border border-[#d6cfc2] p-2">1〜1.5時間</td>
+                                        <td class="border border-[#d6cfc2] p-2">呼吸微弱、心機能低下、血圧低下、ときに死亡</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-[#d6cfc2] p-2 font-bold text-[#b83b3b]">0.50〜1.00</td>
+                                        <td class="border border-[#d6cfc2] p-2">1〜2分</td>
+                                        <td class="border border-[#d6cfc2] p-2">反射低下、呼吸障害、死亡</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold border-b border-[#e2dcd0] pb-1 mb-2.5">3. 化学物質と正しい換気方法</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>シックハウス症候群：</strong>昔に比べて<strong>建物の気密性が高くなった</strong>ため、建材や接着剤から<span class="marker-yellow">ホルムアルデヒド</span>（基準100µg/㎥以下）などが揮発して室内にこもり、頭痛・めまい・吐き気などを起こす。</li>
+                            <li><strong>アスベスト（石綿）：</strong>耐熱性・耐久性に優れていたため断熱材や防音材に使われたが、吸い込むと<strong>肺線維症・悪性中皮腫・肺がん</strong>の原因となる。</li>
+                            <li><strong>正しい換気：</strong>建物の隙間や換気口で行う<strong>自然換気</strong>と、換気扇などを使う<strong>機械換気</strong>がある。窓を開けるときは空気の流れを作るため<span class="marker-yellow">対角線</span>上の窓を開けるのが基本。中学校教室（40人・容積180㎥）の1時間あたりの換気回数目安は<strong>約3回</strong>。</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-[#f4f0e6] border-l-4 border-[#b83b3b] p-3.5 text-xs sm:text-sm space-y-1">
+                        <p class="font-bold text-[#b83b3b]">記述テストで狙われる論点（第4章）</p>
+                        <p>・一酸化炭素が危険な理由 → 「無色・無臭で気づきにくい」＋「酸素より先にヘモグロビンと強く結合する」。</p>
+                        <p>・シックハウス症候群の背景 → 昔と比べて「建物の気密性が高くなった」ことで化学物質が室内にこもるため。</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. 記述トレーニング（全18問）                               -->
+        <!-- ========================================================= -->
+        <section id="view-essay" class="mode-view hidden space-y-5">
+            <div class="bg-[#fffdf9] p-4 sm:p-5 rounded-lg border border-[#e2dcd0] space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-bold text-[#2c2925]">記述トレーニング（全18問）</h2>
+                        <p class="text-xs text-[#5c564c]">答えを入力（または頭の中で構成）して「模範解答・採点基準」を確認し、自己採点しよう。</p>
+                    </div>
+                    <div class="text-xs font-bold px-3 py-1.5 rounded border border-[#d6cfc2] bg-[#faf8f4]">
+                        書けた問題：<span id="essay-ok-count" class="text-[#b83b3b]">0</span> / 18 問
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#e2dcd0]">
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="filterEssays('all')" class="essay-filter-btn bg-[#2c2925] text-[#fffdf9] text-xs font-bold px-3 py-1 rounded transition" data-unit="all">すべて (18)</button>
+                        <button onclick="filterEssays('1')" class="essay-filter-btn bg-[#f4f0e6] text-[#2c2925] hover:bg-[#e8e2d3] text-xs font-bold px-3 py-1 rounded transition" data-unit="1">1. 医薬品 (5)</button>
+                        <button onclick="filterEssays('2')" class="essay-filter-btn bg-[#f4f0e6] text-[#2c2925] hover:bg-[#e8e2d3] text-xs font-bold px-3 py-1 rounded transition" data-unit="2">2. 環境適応 (5)</button>
+                        <button onclick="filterEssays('3')" class="essay-filter-btn bg-[#f4f0e6] text-[#2c2925] hover:bg-[#e8e2d3] text-xs font-bold px-3 py-1 rounded transition" data-unit="3">3. 快適環境 (2)</button>
+                        <button onclick="filterEssays('4')" class="essay-filter-btn bg-[#f4f0e6] text-[#2c2925] hover:bg-[#e8e2d3] text-xs font-bold px-3 py-1 rounded transition" data-unit="4">4. 空気・換気 (6)</button>
+                    </div>
+                    <label class="flex items-center gap-1.5 text-xs font-bold text-[#b83b3b] cursor-pointer">
+                        <input type="checkbox" id="essay-weak-only" onchange="renderEssays()" class="rounded">
+                        <span>「要復習」のみ表示</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="essay-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. 赤シート暗記                                           -->
+        <!-- ========================================================= -->
+        <section id="view-redsheet" class="mode-view hidden space-y-5">
+            <div class="bg-[#fffdf9] p-4 rounded-lg border border-[#e2dcd0] flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs sm:text-sm text-[#5c564c]">右上の「赤シート」をONにすると赤文字が隠れます。隠れた部分はタップで個別にのぞき見できます。</p>
+                <button onclick="toggleRedSheet()" class="text-xs font-bold px-3 py-1.5 rounded border border-[#b83b3b] text-[#b83b3b] hover:bg-[#f9efef]">
+                    赤シート ON / OFF 切替
+                </button>
+            </div>
+
+            <article class="bg-[#fffdf9] rounded-lg border border-[#e2dcd0] p-5 space-y-3 text-sm sm:text-base leading-relaxed">
+                <h3 class="font-bold border-b border-[#e2dcd0] pb-1.5">1. 医薬品の正しい使い方</h3>
+                <p>・医薬品はもともと体に備わっている病気やけがを治そうとする力である「<span class="red-sheet-word">自然治癒力</span>」を助ける。</p>
+                <p>・5つの役割：①症状をやわらげる（<span class="red-sheet-word">解熱鎮痛薬</span>）、②原因を取り除く（<span class="red-sheet-word">抗菌薬</span>）、③予防する（<span class="red-sheet-word">ワクチン</span>）、④検査・診断する（検査・診断薬）、⑤悪化を防ぐ（<span class="red-sheet-word">抗ウイルス薬</span>）。</p>
+                <p>・本来の目的に合った好ましい働きを「<span class="red-sheet-word">主作用</span>」、目的から外れた好ましくない働きを「<span class="red-sheet-word">副作用</span>」といい、<span class="red-sheet-word">同じ1つの薬の中に両方</span>が含まれている。</p>
+                <p>・錠剤をくだいたりカプセルを開けたりすると、<span class="red-sheet-word">溶ける場所や効き始める時間</span>が変わり、効果が損なわれたり害になったりする（胃で溶ける成分と<span class="red-sheet-word">腸</span>で溶ける成分の2層構造など）。</p>
+                <p>・薬の効き目は体内の量（<span class="red-sheet-word">血中濃度</span>）で決まり、多すぎると<span class="red-sheet-word">危険な範囲</span>に入り、少なすぎると効果がないため1日の量と回数が決まっている。</p>
+                <p>・アスリートが治療上どうしても禁止物質を使う必要がある場合に申請する制度は「<span class="red-sheet-word">治療使用特例（TUE）</span>」。2026年ラスベガス開催予定のドーピング容認大会は「<span class="red-sheet-word">Enhanced Games</span>」。</p>
+            </article>
+
+            <article class="bg-[#fffdf9] rounded-lg border border-[#e2dcd0] p-5 space-y-3 text-sm sm:text-base leading-relaxed">
+                <h3 class="font-bold border-b border-[#e2dcd0] pb-1.5">2. 環境の変化への体の適応</h3>
+                <p>・環境の変化に体の状態をあわせる働きを「<span class="red-sheet-word">適応</span>」、体温を<span class="red-sheet-word">36.5℃</span>前後に一定に保つ働きを「<span class="red-sheet-word">ホメオスタシス（恒常性）</span>」という。</p>
+                <p>・暑いとき：皮膚の血管が<span class="red-sheet-word">広がって</span>熱を体外に逃がし（顔が赤くなる）、<span class="red-sheet-word">汗が蒸発</span>して熱を奪う。</p>
+                <p>・寒いとき：皮膚の血管が<span class="red-sheet-word">収縮</span>して熱が逃げないようにし、<span class="red-sheet-word">筋肉が収縮（ふるえ）</span>して熱をつくる。</p>
+                <p>・子どもは発汗機能が<span class="red-sheet-word">未発達</span>、高齢になると<span class="red-sheet-word">低下</span>するため熱中症になりやすい。</p>
+                <p>・酸素の薄い高地では、<span class="red-sheet-word">呼吸が速く</span>なり、<span class="red-sheet-word">心拍数が増え</span>、生活を続けると酸素を運ぶ<span class="red-sheet-word">赤血球・ヘモグロビン</span>が増える。</p>
+                <p>・高山病が重症化すると「<span class="red-sheet-word">高地肺水腫</span>」や「<span class="red-sheet-word">脳浮腫</span>」になり死に至ることも。予防薬は<span class="red-sheet-word">アセタゾラミド</span>だが、発症したら薬に頼らず<span class="red-sheet-word">すぐに低地へ降りる</span>。</p>
+                <p>・適応能力の限界を超えると、非常に暑いときは「<span class="red-sheet-word">熱中症</span>」、非常に寒いときは「<span class="red-sheet-word">凍傷・低体温症</span>」の危険がある。</p>
+            </article>
+
+            <article class="bg-[#fffdf9] rounded-lg border border-[#e2dcd0] p-5 space-y-3 text-sm sm:text-base leading-relaxed">
+                <h3 class="font-bold border-b border-[#e2dcd0] pb-1.5">3. 快適で能率のよい環境</h3>
+                <p>・体感温度の6要素：環境側4要素（<span class="red-sheet-word">気温・湿度・風速・放射</span>）＋人間側2要素（<span class="red-sheet-word">運動量［代謝量：met］・着衣量［clo］</span>）。</p>
+                <p>・快適感の指標は「<span class="red-sheet-word">標準有効温度（SET*）</span>」（屋外27.0℃で快適）、熱中症予防指標は「<span class="red-sheet-word">湿球黒球温度（WBGT）</span>」（<span class="red-sheet-word">31℃以上</span>で運動は原則中止、<span class="red-sheet-word">28〜31℃</span>で激しい運動は中止）。</p>
+                <p>・学習の至適範囲：気温<span class="red-sheet-word">17〜28℃</span>、湿度<span class="red-sheet-word">30〜80%</span>、気流<span class="red-sheet-word">0.5m/秒以下</span>。</p>
+                <p>・照度（<span class="red-sheet-word">ルクス</span>）の基準：使用中に<span class="red-sheet-word">下回らないよう維持すべき</span>明るさ。教室・体育館は<span class="red-sheet-word">300ルクス</span>、図書閲覧室は<span class="red-sheet-word">500ルクス</span>、製図室・子ども部屋（勉強）は<span class="red-sheet-word">750ルクス</span>。</p>
+            </article>
+
+            <article class="bg-[#fffdf9] rounded-lg border border-[#e2dcd0] p-5 space-y-3 text-sm sm:text-base leading-relaxed">
+                <h3 class="font-bold border-b border-[#e2dcd0] pb-1.5">4. 室内の空気の汚染と換気</h3>
+                <p>・吸気は酸素約<span class="red-sheet-word">21%</span>・二酸化炭素約<span class="red-sheet-word">0.04%</span>、呼気は酸素約<span class="red-sheet-word">16%</span>・二酸化炭素約<span class="red-sheet-word">4%</span>。二酸化炭素濃度は「<span class="red-sheet-word">空気の汚れを知る指標</span>」になる。</p>
+                <p>・CO₂基準：学校環境衛生基準は<span class="red-sheet-word">1500ppm以下</span>、建築物衛生法は<span class="red-sheet-word">1000ppm以下</span>。</p>
+                <p>・一酸化炭素（CO）は酸素不足の「<span class="red-sheet-word">不完全燃焼</span>」（2C+O₂→2CO）で発生。<span class="red-sheet-word">無色・無臭</span>で気づきにくく、酸素よりも先に<span class="red-sheet-word">ヘモグロビンと強く結合</span>するため猛毒（基準は<span class="red-sheet-word">6ppm以下</span>）。</p>
+                <p>・建物の<span class="red-sheet-word">気密性</span>が高くなったことで、建材や接着剤から<span class="red-sheet-word">ホルムアルデヒド</span>などが揮発して起きるのが「<span class="red-sheet-word">シックハウス症候群</span>」。</p>
+                <p>・かつて断熱材等に使われた「<span class="red-sheet-word">アスベスト</span>」は、<span class="red-sheet-word">肺線維症・悪性中皮腫・肺がん</span>の原因となる。</p>
+                <p>・換気は<span class="red-sheet-word">対角線</span>上の窓を開けるのが基本。中学校教室の換気回数目安は1時間に約<span class="red-sheet-word">3回</span>。</p>
+            </article>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. 一問一答フラッシュカード                                 -->
+        <!-- ========================================================= -->
+        <section id="view-flashcard" class="mode-view hidden space-y-5">
+            <div class="bg-[#fffdf9] p-4 rounded-lg border border-[#e2dcd0] space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-bold text-[#2c2925]">一問一答・暗記カード（全24問）</h2>
+                        <p class="text-xs text-[#5c564c]">カードをクリックすると裏面（答え）にめくれます。</p>
+                    </div>
+                    <select id="fc-filter" onchange="filterFlashcards()" class="text-xs sm:text-sm font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-3 py-1.5 text-[#2c2925]">
+                        <option value="all">すべての単元（24問）</option>
+                        <option value="1">1. 医薬品の正しい使い方</option>
+                        <option value="2">2. 環境の変化への体の適応</option>
+                        <option value="3">3. 快適で能率のよい環境</option>
+                        <option value="4">4. 室内の空気の汚染と換気</option>
+                    </select>
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-bold text-[#5c564c]">
+                        <span>習得済み：<span id="fc-mastered-count" class="text-[#2c2925]">0</span> / <span id="fc-total-count">24</span> 問</span>
+                        <button onclick="resetFlashcards()" class="underline hover:text-[#b83b3b]">リセット</button>
+                    </div>
+                    <div class="w-full bg-[#e8e2d3] h-2 rounded overflow-hidden">
+                        <div id="fc-progress-bar" class="bg-[#2c2925] h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="fc-stage" class="max-w-xl mx-auto">
+                <div onclick="flipCard()" class="perspective-1000 cursor-pointer select-none h-64 sm:h-72 w-full">
+                    <div id="fc-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <!-- 表面 -->
+                        <div class="absolute inset-0 backface-hidden bg-[#fffdf9] rounded-lg border border-[#d6cfc2] p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-center text-xs text-[#787165] font-bold">
+                                <span id="fc-unit-badge">単元1</span>
+                                <span id="fc-index-label">1 / 24</span>
+                            </div>
+                            <div class="text-center my-auto px-2">
+                                <span class="text-xs font-bold text-[#787165] block mb-2">【問題】</span>
+                                <p id="fc-question" class="text-base sm:text-lg font-bold text-[#2c2925] leading-relaxed">問題文</p>
+                            </div>
+                            <div class="text-center text-xs text-[#787165]">タップして答えを表示</div>
+                        </div>
+
+                        <!-- 裏面 -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-[#f4f0e6] rounded-lg border border-[#2c2925] p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-[#b83b3b]">【解答】</span>
+                                <span id="fc-status-badge" class="px-2 py-0.5 rounded bg-[#2c2925] text-[#fffdf9] hidden">習得済み</span>
+                            </div>
+                            <div class="text-center my-auto px-2 space-y-2.5">
+                                <p id="fc-answer" class="text-lg sm:text-xl font-bold text-[#b83b3b]">答え</p>
+                                <p id="fc-hint" class="text-xs sm:text-sm text-[#5c564c] bg-[#fffdf9] border border-[#e2dcd0] p-2.5 rounded leading-relaxed">補足</p>
+                            </div>
+                            <div class="text-center text-xs text-[#787165]">下のボタンで仕分け</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <button onclick="markFlashcard(false)" class="bg-[#fffdf9] hover:bg-[#f4f0e6] text-[#2c2925] border border-[#d6cfc2] font-bold py-2.5 px-4 rounded text-sm transition">
+                        もう一度
+                    </button>
+                    <button onclick="markFlashcard(true)" class="bg-[#2c2925] hover:bg-[#423e38] text-[#fffdf9] font-bold py-2.5 px-4 rounded text-sm transition">
+                        覚えた
+                    </button>
+                </div>
+
+                <div class="flex justify-between items-center mt-3 text-xs font-bold text-[#5c564c]">
+                    <button onclick="prevFlashcard()" class="py-1.5 px-2 hover:text-[#2c2925]">← 前のカード</button>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" id="fc-unmastered-only" onchange="filterFlashcards()" class="rounded">
+                        <span>未習得のみ表示</span>
+                    </label>
+                    <button onclick="nextFlashcard()" class="py-1.5 px-2 hover:text-[#2c2925]">次のカード →</button>
+                </div>
+            </div>
+
+            <div id="fc-complete" class="hidden max-w-xl mx-auto bg-[#fffdf9] rounded-lg p-6 text-center border border-[#e2dcd0] space-y-3">
+                <h3 class="text-base font-bold text-[#2c2925]">選択中のカードをすべて習得しました！</h3>
+                <p class="text-xs sm:text-sm text-[#5c564c]">次は「2. 記述トレーニング」で文章にして書く練習をしてみましょう。</p>
+                <div class="flex justify-center gap-2 pt-2">
+                    <button onclick="resetFlashcards()" class="px-4 py-2 rounded border border-[#d6cfc2] text-xs font-bold">最初からやり直す</button>
+                    <button onclick="switchTab('essay')" class="px-4 py-2 rounded bg-[#2c2925] text-[#fffdf9] text-xs font-bold">記述トレーニングへ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. 4択＆数値チェック                                       -->
+        <!-- ========================================================= -->
+        <section id="view-quiz" class="mode-view hidden space-y-6">
+            <!-- 4択クイズ -->
+            <div class="max-w-2xl mx-auto">
+                <div id="quiz-active-box" class="bg-[#fffdf9] rounded-lg border border-[#e2dcd0] p-5 sm:p-6 space-y-5">
+                    <div class="flex items-center justify-between border-b border-[#e2dcd0] pb-3 text-xs font-bold text-[#787165]">
+                        <span id="quiz-unit-tag">単元1</span>
+                        <span id="quiz-counter" class="text-[#2c2925]">第 1 問 / 16</span>
+                    </div>
+
+                    <h3 id="quiz-question" class="text-base font-bold text-[#2c2925] leading-relaxed">問題文</h3>
+
+                    <div id="quiz-options" class="space-y-2.5"></div>
+
+                    <div id="quiz-feedback" class="hidden rounded p-4 border text-xs sm:text-sm space-y-2">
+                        <div id="quiz-feedback-title" class="font-bold"></div>
+                        <p id="quiz-feedback-text" class="text-[#2c2925] leading-relaxed"></p>
+                        <div class="pt-1 text-right">
+                            <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="bg-[#2c2925] text-[#fffdf9] font-bold text-xs px-4 py-2 rounded">
+                                次の問題へ →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-result-box" class="hidden bg-[#fffdf9] rounded-lg border border-[#e2dcd0] p-6 text-center space-y-5">
+                    <h2 class="text-lg font-bold text-[#2c2925]">4択クイズ 結果</h2>
+                    <div class="bg-[#faf8f4] border border-[#e2dcd0] rounded p-4 max-w-xs mx-auto">
+                        <p class="text-xs text-[#787165]">スコア</p>
+                        <p class="text-3xl font-bold text-[#b83b3b] my-1"><span id="quiz-score">0</span> <span class="text-sm text-[#2c2925]">/ 16 問正解</span></p>
+                        <p id="quiz-rank-msg" class="text-xs font-bold text-[#5c564c] mt-1"></p>
+                    </div>
+                    <div class="text-left space-y-2">
+                        <p class="text-xs font-bold text-[#787165]">単元別正答率</p>
+                        <div id="quiz-unit-breakdown" class="space-y-1.5 text-xs"></div>
+                    </div>
+                    <div class="flex justify-center gap-3 pt-2">
+                        <button onclick="initQuiz()" class="px-4 py-2 rounded border border-[#d6cfc2] text-xs font-bold">もう一度挑戦</button>
+                        <button onclick="switchTab('essay')" class="px-4 py-2 rounded bg-[#2c2925] text-[#fffdf9] text-xs font-bold">記述トレーニングへ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 重要数値・基準値 穴埋め -->
+            <div class="max-w-2xl mx-auto bg-[#fffdf9] rounded-lg border border-[#e2dcd0] p-5 sm:p-6 space-y-4 text-sm sm:text-base leading-loose">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2dcd0] pb-3">
+                    <div>
+                        <h3 class="font-bold text-base text-[#2c2925]">重要数値・基準値 穴埋めチェック</h3>
+                        <p class="text-xs text-[#5c564c]">記述でもそのまま書けるように正確な基準値を確認しよう。</p>
+                    </div>
+                    <div id="drill-score-badge" class="hidden text-xs font-bold px-3 py-1 rounded bg-[#f4f0e6] border border-[#d6cfc2]">
+                        結果：<span id="drill-score-num">0</span> / <span id="drill-total-num">0</span> 問正解
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <p>
+                        ① ホメオスタシスによって、体温は約
+                        <select data-answer="36.5℃" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="35.0℃">35.0℃</option>
+                            <option value="36.5℃">36.5℃</option>
+                            <option value="37.5℃">37.5℃</option>
+                        </select>
+                        前後に保たれている。
+                    </p>
+                    <p>
+                        ② 暑さ指数（WBGT）は、
+                        <select data-answer="31℃以上" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="25℃以上">25℃以上</option>
+                            <option value="28℃以上">28℃以上</option>
+                            <option value="31℃以上">31℃以上</option>
+                        </select>
+                        で「危険（運動は原則中止）」、
+                        <select data-answer="28〜31℃" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="21〜25℃">21〜25℃</option>
+                            <option value="25〜28℃">25〜28℃</option>
+                            <option value="28〜31℃">28〜31℃</option>
+                        </select>
+                        で「厳重警戒（激しい運動は中止）」となる。
+                    </p>
+                    <p>
+                        ③ 学習の至適範囲は、気温
+                        <select data-answer="17〜28℃" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="15〜25℃">15〜25℃</option>
+                            <option value="17〜28℃">17〜28℃</option>
+                            <option value="20〜30℃">20〜30℃</option>
+                        </select>
+                        、湿度
+                        <select data-answer="30〜80%" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="20〜60%">20〜60%</option>
+                            <option value="30〜80%">30〜80%</option>
+                            <option value="40〜70%">40〜70%</option>
+                        </select>
+                        、気流
+                        <select data-answer="0.5m/秒以下" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="0.5m/秒以下">0.5m/秒以下</option>
+                            <option value="1.0m/秒以下">1.0m/秒以下</option>
+                            <option value="2.0m/秒以下">2.0m/秒以下</option>
+                        </select>
+                        である。
+                    </p>
+                    <p>
+                        ④ 照度基準は、教室・体育館が
+                        <select data-answer="300ルクス" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="150ルクス">150ルクス</option>
+                            <option value="300ルクス">300ルクス</option>
+                            <option value="500ルクス">500ルクス</option>
+                        </select>
+                        、図書閲覧室が
+                        <select data-answer="500ルクス" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="300ルクス">300ルクス</option>
+                            <option value="500ルクス">500ルクス</option>
+                            <option value="750ルクス">750ルクス</option>
+                        </select>
+                        、製図室・子ども部屋（勉強）が
+                        <select data-answer="750ルクス" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="300ルクス">300ルクス</option>
+                            <option value="500ルクス">500ルクス</option>
+                            <option value="750ルクス">750ルクス</option>
+                        </select>
+                        である。
+                    </p>
+                    <p>
+                        ⑤ 呼気の二酸化炭素は約
+                        <select data-answer="4%" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="0.04%">0.04%</option>
+                            <option value="0.4%">0.4%</option>
+                            <option value="4%">4%</option>
+                        </select>
+                        。CO₂基準は、学校環境衛生基準が
+                        <select data-answer="1500ppm以下" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="6ppm以下">6ppm以下</option>
+                            <option value="1000ppm以下">1000ppm以下</option>
+                            <option value="1500ppm以下">1500ppm以下</option>
+                        </select>
+                        、建築物衛生法が
+                        <select data-answer="1000ppm以下" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="100ppm以下">100ppm以下</option>
+                            <option value="1000ppm以下">1000ppm以下</option>
+                            <option value="1500ppm以下">1500ppm以下</option>
+                        </select>
+                        、一酸化炭素基準は
+                        <select data-answer="6ppm以下" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="0.06ppm以下">0.06ppm以下</option>
+                            <option value="6ppm以下">6ppm以下</option>
+                            <option value="60ppm以下">60ppm以下</option>
+                        </select>
+                        、中学校教室の換気回数目安は1時間あたり約
+                        <select data-answer="3回" class="drill-select font-bold bg-[#faf8f4] border border-[#d6cfc2] rounded px-2 py-0.5 text-sm">
+                            <option value="">選択</option>
+                            <option value="1回">1回</option>
+                            <option value="3回">3回</option>
+                            <option value="10回">10回</option>
+                        </select>
+                        である。
+                    </p>
+                </div>
+
+                <div class="pt-2 flex gap-2">
+                    <button onclick="gradeDrill()" class="bg-[#2c2925] hover:bg-[#423e38] text-[#fffdf9] font-bold text-xs px-5 py-2.5 rounded transition">
+                        答え合わせをする
+                    </button>
+                    <button onclick="resetDrill()" class="bg-[#f4f0e6] hover:bg-[#e8e2d3] text-[#2c2925] font-bold text-xs px-4 py-2.5 rounded transition">
+                        リセット
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           1. タブ切り替え＆赤シート機能
+           ========================================================= */
+        function switchTab(mode) {
+            document.querySelectorAll('.mode-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById('view-' + mode).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('border-[#2c2925]', 'text-[#2c2925]');
+                tab.classList.add('border-transparent', 'text-[#787165]');
+            });
+            const activeTab = document.getElementById('tab-' + mode);
+            activeTab.classList.remove('border-transparent', 'text-[#787165]');
+            activeTab.classList.add('border-[#2c2925]', 'text-[#2c2925]');
+
+            const redSheetCtrl = document.getElementById('red-sheet-control');
+            if (mode === 'redsheet') {
+                redSheetCtrl.classList.remove('hidden');
+                redSheetCtrl.classList.add('flex');
+            } else {
+                redSheetCtrl.classList.add('hidden');
+                redSheetCtrl.classList.remove('flex');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* 講義ノート詳細アコーディオン開閉 */
+        const noteButtonLabels = {
+            1: '詳細を表示（5つの役割表・図解解説・記述の狙い目）',
+            2: '詳細を表示（体温調節対比・高山病の予防と対処・環境工夫）',
+            3: '詳細を表示（SET*・WBGT指針表・場所別照度一覧・記述の狙い目）',
+            4: '詳細を表示（吸気呼気・衛生基準表・CO濃度と症状・アスベスト）'
+        };
+
+        function toggleNoteDetail(unitNum) {
+            const detailEl = document.getElementById('note-detail-' + unitNum);
+            const btnEl = document.getElementById('note-btn-' + unitNum);
+            const isHidden = detailEl.classList.contains('hidden');
+
+            if (isHidden) {
+                detailEl.classList.remove('hidden');
+                btnEl.textContent = '詳細を閉じる ▲';
+                btnEl.classList.remove('bg-[#faf8f4]', 'text-[#2c2925]');
+                btnEl.classList.add('bg-[#2c2925]', 'text-[#fffdf9]');
+            } else {
+                detailEl.classList.add('hidden');
+                btnEl.textContent = noteButtonLabels[unitNum] + ' ▼';
+                btnEl.classList.add('bg-[#faf8f4]', 'text-[#2c2925]');
+                btnEl.classList.remove('bg-[#2c2925]', 'text-[#fffdf9]');
+            }
+            updateToggleAllNotesBtn();
+        }
+
+        function toggleAllNoteDetails() {
+            const anyClosed = [1, 2, 3, 4].some(num => document.getElementById('note-detail-' + num).classList.contains('hidden'));
+            [1, 2, 3, 4].forEach(num => {
+                const detailEl = document.getElementById('note-detail-' + num);
+                const btnEl = document.getElementById('note-btn-' + num);
+                if (anyClosed) {
+                    detailEl.classList.remove('hidden');
+                    btnEl.textContent = '詳細を閉じる ▲';
+                    btnEl.classList.remove('bg-[#faf8f4]', 'text-[#2c2925]');
+                    btnEl.classList.add('bg-[#2c2925]', 'text-[#fffdf9]');
+                } else {
+                    detailEl.classList.add('hidden');
+                    btnEl.textContent = noteButtonLabels[num] + ' ▼';
+                    btnEl.classList.add('bg-[#faf8f4]', 'text-[#2c2925]');
+                    btnEl.classList.remove('bg-[#2c2925]', 'text-[#fffdf9]');
+                }
+            });
+            updateToggleAllNotesBtn();
+        }
+
+        function updateToggleAllNotesBtn() {
+            const allOpen = [1, 2, 3, 4].every(num => !document.getElementById('note-detail-' + num).classList.contains('hidden'));
+            const masterBtn = document.getElementById('toggle-all-notes-btn');
+            if (allOpen) {
+                masterBtn.textContent = 'すべての詳細を一括で閉じる ▲';
+            } else {
+                masterBtn.textContent = 'すべての詳細を一括で開く ▼';
+            }
+        }
+
+        let isRedSheetOn = false;
+        function toggleRedSheet() {
+            isRedSheetOn = !isRedSheetOn;
+            const btn = document.getElementById('toggle-red-sheet');
+            const label = document.getElementById('red-sheet-label');
+
+            if (isRedSheetOn) {
+                document.body.classList.add('red-sheet-active');
+                btn.classList.remove('bg-[#fffdf9]', 'text-[#b83b3b]');
+                btn.classList.add('bg-[#b83b3b]', 'text-[#fffdf9]');
+                label.textContent = '赤シート：ON';
+            } else {
+                document.body.classList.remove('red-sheet-active');
+                document.querySelectorAll('.red-sheet-word').forEach(w => w.classList.remove('peek'));
+                btn.classList.add('bg-[#fffdf9]', 'text-[#b83b3b]');
+                btn.classList.remove('bg-[#b83b3b]', 'text-[#fffdf9]');
+                label.textContent = '赤シート：OFF';
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('red-sheet-word') && isRedSheetOn) {
+                e.target.classList.toggle('peek');
+            }
+        });
+
+        /* =========================================================
+           2. 記述トレーニング（全18問）
+           ========================================================= */
+        const essayQuestions = [
+            {
+                id: 1, unit: '1', unitLabel: '第1章：医薬品',
+                q: '医薬品の「主作用」と「副作用」とはそれぞれどのような働きか。また、両者の関係について説明しなさい。',
+                keywords: ['本来の目的に合った好ましい働き', '本来の目的から外れた好ましくない働き', '同じ1つの薬の中に両方同時に含まれている'],
+                modelAnswer: '主作用は医薬品本来の目的に合った好ましい働き、副作用は本来の目的から外れた好ましくない働きのことである。薬には主作用だけが現れるわけではなく、同じ1つの薬の中に望ましい働きと望ましくない働きが同時に含まれている。',
+                point: '別の薬のように書くのはNG。「同じ1つの薬の中に両方が同時に含まれている」点を必ず書こう。'
+            },
+            {
+                id: 2, unit: '1', unitLabel: '第1章：医薬品',
+                q: '錠剤をくだいたり、カプセルを開けたりして、もとの形をかえて使ってはいけない理由を、錠剤の加工の工夫に触れて説明しなさい。',
+                keywords: ['溶ける場所・効き始める時間・効果が続く時間', '胃と腸でそれぞれ吸収される工夫', '効果が損なわれたり害になったりする'],
+                modelAnswer: '医薬品は最大の効果を発揮させるため、溶ける場所や効き始める時間、効果が続く時間が考えられて加工されている（例：胃で溶ける成分と腸で溶ける成分の2層構造など）。もとの形をかえて使うと、これらの工夫が失われ、効果が損なわれたり害になったりすることがあるため。',
+                point: '「溶ける場所・効き始める時間・持続時間」が変わり「効果が損なわれる・害になる」まで書くこと。'
+            },
+            {
+                id: 3, unit: '1', unitLabel: '第1章：医薬品',
+                q: '医薬品はなぜ1日の飲む量と回数が決められているのか。「血中濃度」という言葉を使って説明しなさい。',
+                keywords: ['血中濃度で効き目が決まる', '多すぎると危険な範囲／少なすぎると効果がない', '効き目があらわれる範囲に一定に保つ'],
+                modelAnswer: '医薬品の効き目は体の中の医薬品の量（血中濃度）で決まり、多く用いると危険な範囲に入り、少ないと効果がない範囲になってしまう。そのため、つねに血中濃度が「効き目があらわれる範囲」に一定に保たれるよう、1日の量と回数が決まっている。',
+                point: '「多すぎると危険」「少なすぎると効果がない」「一定に保つ」の3点を押さえよう。'
+            },
+            {
+                id: 4, unit: '1', unitLabel: '第1章：医薬品',
+                q: 'アスリートが医薬品を使用する際、一般の人と比べてどのような点に注意する必要があるか。「TUE」および「市販薬」の注意点を含めて説明しなさい。',
+                keywords: ['競技規則上の禁止・制限物質が含まれないか確認', '治療使用特例（TUE）の申請', '市販薬は名前全体の完全一致を確認'],
+                modelAnswer: 'アスリートは症状を抑える有効性だけでなく、競技規則上、使用が禁止・制限されている成分が含まれていないか確認する必要がある。治療上どうしても禁止物質を使う場合は「治療使用特例（TUE）」の申請手続きが必要であり、市販薬を使う際は少し名前が違うだけで成分が異なることがあるため、名前全体が完全に一致することを確かめる必要がある。',
+                point: '「新」や「錠」がつくだけで成分が変わる市販薬の注意点と、「TUE（治療使用特例）」を書こう。'
+            },
+            {
+                id: 5, unit: '1', unitLabel: '第1章：医薬品',
+                q: 'ドーピングを容認する競技大会「Enhanced Games（エンハンスト・ゲームズ）」について、賛成側・反対側それぞれの立場から考えられる主張を2つずつ挙げなさい。',
+                keywords: ['賛成：自己決定権／医学的管理下の安全性／公平性／限界追求', '反対：健康被害の危険／使用せざるを得ない状況', '反対：若い選手への影響／リスクはゼロにならない'],
+                modelAnswer: '【賛成側】①自分の身体について自分で決める権利がある、②医学的管理の下で行う方が隠れて使用するより安全である（他にも「全員同条件なら公平」「人間の身体能力の限界を追求する新スポーツになり得る」）。\n【反対側】①健康被害の危険がある、②勝つためには使用せざるを得ない状況になり得る（他にも「若い選手への影響がある」「医学的管理をしてもリスクをゼロにはできない」）。',
+                point: '賛成・反対の両方の立場から2つずつ整理して書けるようにしておこう。'
+            },
+            {
+                id: 6, unit: '2', unitLabel: '第2章：環境適応',
+                q: '暑いときと寒いときで、人間の体はどのようにして体温を一定（ホメオスタシス）に保っているか。それぞれのしくみを説明しなさい。',
+                keywords: ['暑い：皮膚の血管が広がり熱を逃がす＋汗の蒸発で熱を奪う', '寒い：皮膚の血管が収縮し熱が逃げないようにする', '寒い：筋肉が収縮（ふるえ）して熱をつくる'],
+                modelAnswer: '【暑いとき】皮膚の血管が広がって体の熱を体外に逃がす（そのため顔が赤くなる）とともに、汗をかいてその蒸発によって体の熱を奪い、体温を下げる。\n【寒いとき】皮膚の血管が収縮して熱が逃げないようにするとともに、筋肉が収縮（ふるえ）して熱をつくり、体温を上げる。',
+                point: '「血管の拡張・収縮」と「汗の蒸発・筋肉のふるえ」を対比させて書こう。'
+            },
+            {
+                id: 7, unit: '2', unitLabel: '第2章：環境適応',
+                q: '子どもや高齢者が大人（成人）に比べて熱中症になりやすいのはなぜか。発汗機能の観点から説明しなさい。',
+                keywords: ['子どもの発汗機能は未発達', '高齢になると発汗機能が低下する', '体温を下げる調節がうまく働かない'],
+                modelAnswer: '子どもの発汗機能は未発達であり、また高齢になると発汗機能が低下するため、暑さに対して十分に汗をかいて体温を下げる調節機能がうまく働かず、熱中症になりやすい。',
+                point: '子ども＝「未発達」、高齢者＝「低下」と使い分けること。'
+            },
+            {
+                id: 8, unit: '2', unitLabel: '第2章：環境適応',
+                q: '酸素の薄い高地へ行ったとき、人間の体は体へ送る酸素の量を保つためにどのように変化するか。「高地に着いた直後」と「高地で生活を続けた場合」に分けて説明しなさい。',
+                keywords: ['直後：呼吸が速くなり取り込む酸素を増やす', '直後：心拍数が増える', '継続：赤血球・ヘモグロビンが増えて酸素運搬能力が高まる'],
+                modelAnswer: '高地に着いた直後は、取り込む酸素を増やすために呼吸が速くなり、全身へ酸素を送るために心拍数が増える。さらに高地で生活を続けると、血液中で酸素を運ぶ赤血球やヘモグロビンが増え、酸素の運搬能力が高まる。',
+                point: '直後（呼吸数・心拍数の増加）と継続（赤血球・ヘモグロビンの増加）の2段階を区別しよう。'
+            },
+            {
+                id: 9, unit: '2', unitLabel: '第2章：環境適応',
+                q: '高山病が重症化するとどのような状態になるか。また、高山病を発症した場合、予防薬（アセタゾラミド）を持っていてもどのように行動すべきか説明しなさい。',
+                keywords: ['高地肺水腫（肺に水がたまる）・脳浮腫（脳がむくむ）', '死に至る危険がある', '薬に頼らずすぐに低地へ降りて治療する'],
+                modelAnswer: '重症化すると、肺に水がたまる「高地肺水腫」や脳がむくむ「脳浮腫」になり、死に至ることもある。予防薬のアセタゾラミドには高地への順応障害を少し遅延させる効果しかないため、発症したら薬に頼らずすぐに低地へ降り、速やかに治療を開始すべきである。',
+                point: '発症したら「薬に頼らずすぐに低地へ降りる」ことが最優先です。'
+            },
+            {
+                id: 10, unit: '2', unitLabel: '第2章：環境適応',
+                q: '人間の適応能力の限界を超えるとどのような危険があるか。また、暑さに対して住まいや衣服でどのような工夫ができるか挙げなさい。',
+                keywords: ['高温：熱中症／低温：凍傷・低体温症', '住まい：冷房・扇風機、緑のカーテン・すだれで日光を遮る', '衣服：日傘・帽子、吸汗・速乾素材の活用'],
+                modelAnswer: '気温が非常に高いと熱中症、非常に低いと凍傷や低体温症の危険がある。暑さへの対処として、住まいでは冷房や扇風機を利用したり、緑のカーテンやすだれで窓から差し込む日光を遮ったりする工夫があり、衣服では日傘や帽子を使い、吸汗・速乾素材を活用する工夫がある。',
+                point: '住まい・衣服それぞれの具体的な工夫を挙げよう。'
+            },
+            {
+                id: 11, unit: '3', unitLabel: '第3章：快適環境',
+                q: '体感温度を決める6つの温熱要素を「環境側の要素」と「人間側の要素」に分けてすべて挙げなさい。また、WBGT（暑さ指数）は何のために用いられる指標か説明しなさい。',
+                keywords: ['環境側：気温・湿度・風速・放射', '人間側：運動量（代謝量）・着衣量', 'WBGT：暑熱環境での労働や運動時の熱中症予防措置に用いる'],
+                modelAnswer: '環境側の要素は「気温・湿度・風速・放射」の4つ、人間側の要素は「運動量（代謝量：met）・着衣量（clo）」の2つである。また、WBGT（湿球黒球温度）は、暑熱環境での労働や運動時の熱中症予防措置に用いられる指標である。',
+                point: '環境側4要素・人間側2要素の分類を正確に覚えよう。'
+            },
+            {
+                id: 12, unit: '3', unitLabel: '第3章：快適環境',
+                q: '学校や住居の「明るさの基準（照度）」はどのような意味を持つ値として定められているか。また、どのような場合に照度を高くすることが望ましいか説明しなさい。',
+                keywords: ['施設を使用している間にその値を下回らないよう維持すべき値', '視力の弱い人が作業する場合', '精密な作業をおこなう場合'],
+                modelAnswer: '明るさの基準は、施設を使用している間にその値を下回らないように維持すべき明るさ（最低基準）を示している。また、視力の弱い人が作業する場合や、精密な作業をおこなう場合は、基準より照度を高くすることが望ましいとされている。',
+                point: '「下回らないように維持すべき明るさ」という表現が重要。'
+            },
+            {
+                id: 13, unit: '4', unitLabel: '第4章：空気・換気',
+                q: '室内の換気状態を調べる際、なぜ「二酸化炭素（CO₂）」の濃度が指標として測定されるのか。呼気の成分と関連づけて説明しなさい。',
+                keywords: ['呼気にはCO₂が約4%（吸気の約100倍）含まれる', '換気がないと呼吸によってCO₂が増加する', '同時に他の汚染物質も増加するため空気の汚れを知る指標になる'],
+                modelAnswer: '人が吐く息（呼気）には約4%の二酸化炭素が含まれており、外気との入れ換えがない部屋では呼吸によって二酸化炭素が増加するとともに、他の汚染物質も同時に増加する。そのため、二酸化炭素の濃度は「空気の汚れを知る指標」として測定される。',
+                point: '「CO₂が増えると他の汚染物質も同時に増加するため、空気の汚れを知る指標になる」と書こう。'
+            },
+            {
+                id: 14, unit: '4', unitLabel: '第4章：空気・換気',
+                q: '「不完全燃焼」とはどのような状態で起こる化学反応か。また、日常生活で一酸化炭素中毒が起きやすい具体的な状況を2つ以上挙げなさい。',
+                keywords: ['密閉空間などで酸素が不足した状態での燃焼', '炭素が酸素を奪い合い一酸化炭素（CO）が発生（2C+O2→2CO）', '室内で練炭／換気なしの石油ストーブ／雪深い場所での車中アイドリング'],
+                modelAnswer: '不完全燃焼とは、密閉空間などで酸素が不足した状態で物が燃えることで、炭素が酸素を奪い合う結果、猛毒の一酸化炭素（CO）が発生する反応（2C + O₂ → 2CO）である。具体的な状況としては、①室内で練炭を燃やす、②換気せずに石油ストーブを使用する、③雪深いところでエンジンをかけたまま駐車し排気ガスが車内に逆流する、などが挙げられる。',
+                point: '酸素不足で炭素が酸素を奪い合う点と、具体例2つ以上を書こう。'
+            },
+            {
+                id: 15, unit: '4', unitLabel: '第4章：空気・換気',
+                q: '一酸化炭素（CO）が人間にとって極めて危険（猛毒）である理由を、気体の性質と血液中の働きから説明しなさい。',
+                keywords: ['無色・無臭で発生に気づきにくい', '酸素よりも先にヘモグロビンと強く結合する', '全身が酸素欠乏になり死に至る危険がある'],
+                modelAnswer: '一酸化炭素は無色・無臭であるため発生していても気づきにくく、吸い込むと血液中で酸素よりも先にヘモグロビンと強く結合してしまう。その結果、全身に酸素が運ばれなくなり、酸素欠乏によって意識障害や死に至る危険があるため。',
+                point: '「無色・無臭」と「ヘモグロビンと強く結合」の2点が必須キーワード。'
+            },
+            {
+                id: 16, unit: '4', unitLabel: '第4章：空気・換気',
+                q: '教室などの室内を効率よく換気するための「窓の開け方の基本」と、「自然換気」「機械換気」の違いについて説明しなさい。',
+                keywords: ['対角線上の2か所の窓を開けて空気の流れを作る', '自然換気：建物の隙間や換気口で行われる換気', '機械換気：換気扇などの機械を使って行う換気'],
+                modelAnswer: '窓を開ける際は、空気の流れをスムーズにするため部屋の「対角線」上の2か所の窓を開けるのが基本である（中学校教室では1時間に約3回の換気が目安）。また、建物の隙間や換気口などで行われる換気を「自然換気」、換気扇などの機械を用いて行う換気を「機械換気」という。',
+                point: '「対角線」という言葉を必ず入れよう。'
+            },
+            {
+                id: 17, unit: '4', unitLabel: '第4章：空気・換気',
+                q: '「シックハウス症候群」とはどのような健康被害か。発生原因物質と、現代の住宅で問題になっている背景を含めて説明しなさい。',
+                keywords: ['建材や接着剤からホルムアルデヒドなどが揮発', '頭痛・めまい・吐き気などの症状', '昔に比べて建物の気密性が高くなった背景'],
+                modelAnswer: '家の建材や接着剤などから有害なホルムアルデヒドなどの物質が揮発し、それを吸い込むことで頭痛・めまい・吐き気などを起こす健康被害である。昔と比べてはるかに建物の気密性が高くなり、室内に化学物質がこもりやすくなったことが背景にある。',
+                point: '「ホルムアルデヒド」「頭痛・めまい・吐き気」「建物の気密性の向上」の3点セットで書こう。'
+            },
+            {
+                id: 18, unit: '4', unitLabel: '第4章：空気・換気',
+                q: '「アスベスト（石綿）」はかつてどのような用途で使われていたか。また、吸い込むとどのような病気を引き起こす原因となるか説明しなさい。',
+                keywords: ['耐熱性・耐久性に優れ、断熱材や防音材に使われた', '肺線維症・悪性中皮腫の原因', '肺がんを起こす可能性'],
+                modelAnswer: 'アスベストは耐熱性・耐久性に優れていたため、かつて建物の断熱材や防音材などに使われていた。しかし、微細な繊維を吸い込むと肺線維症や悪性中皮腫の原因となり、肺がんを引き起こす可能性がある。',
+                point: '病名3つ（肺線維症・悪性中皮腫・肺がん）を漢字で正確に書けるようにしよう。'
+            }
+        ];
+
+        let currentEssayUnit = 'all';
+        let essayStatus = {};
+
+        function filterEssays(unit) {
+            currentEssayUnit = unit;
+            document.querySelectorAll('.essay-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-unit') === unit) {
+                    btn.classList.remove('bg-[#f4f0e6]', 'text-[#2c2925]', 'hover:bg-[#e8e2d3]');
+                    btn.classList.add('bg-[#2c2925]', 'text-[#fffdf9]');
+                } else {
+                    btn.classList.add('bg-[#f4f0e6]', 'text-[#2c2925]', 'hover:bg-[#e8e2d3]');
+                    btn.classList.remove('bg-[#2c2925]', 'text-[#fffdf9]');
+                }
+            });
+            renderEssays();
+        }
+
+        function renderEssays() {
+            const weakOnly = document.getElementById('essay-weak-only').checked;
+            const listEl = document.getElementById('essay-list');
+            listEl.innerHTML = '';
+
+            const filtered = essayQuestions.filter(item => {
+                const matchUnit = (currentEssayUnit === 'all') || (item.unit === currentEssayUnit);
+                const matchWeak = !weakOnly || (essayStatus[item.id] === 'weak');
+                return matchUnit && matchWeak;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="bg-[#fffdf9] rounded-lg p-6 text-center border border-[#e2dcd0] text-xs sm:text-sm text-[#787165]">該当する問題はありません。</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const st = essayStatus[item.id] || 'none';
+                let borderClass = 'border-[#e2dcd0]';
+                let statusText = '';
+                if (st === 'ok') {
+                    borderClass = 'border-[#2c2925]';
+                    statusText = '<span class="text-xs font-bold px-2 py-0.5 rounded bg-[#f4f0e6] text-[#2c2925]">書けた</span>';
+                } else if (st === 'weak') {
+                    borderClass = 'border-[#b83b3b]';
+                    statusText = '<span class="text-xs font-bold px-2 py-0.5 rounded bg-[#f9efef] text-[#b83b3b]">要復習</span>';
+                }
+
+                const kwHtml = item.keywords.map(k => `
+                    <span class="text-xs font-bold bg-[#faf8f4] text-[#2c2925] border border-[#d6cfc2] px-2 py-0.5 rounded">
+                        ${k}
+                    </span>
+                `).join('');
+
+                const card = document.createElement('div');
+                card.className = `bg-[#fffdf9] rounded-lg border ${borderClass} p-5 space-y-3.5`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-[#787165]">Q${item.id}. ${item.unitLabel}</span>
+                        ${statusText}
+                    </div>
+
+                    <h3 class="font-bold text-sm sm:text-base text-[#2c2925] leading-relaxed">${item.q}</h3>
+
+                    <textarea rows="2" placeholder="ここに答えを書いて練習できます" class="w-full text-xs sm:text-sm bg-[#faf8f4] border border-[#d6cfc2] rounded p-2.5 text-[#2c2925] focus:bg-[#fffdf9] focus:border-[#2c2925] focus:outline-none"></textarea>
+
+                    <div>
+                        <button onclick="toggleEssayAnswer(${item.id})" id="essay-btn-${item.id}" class="bg-[#2c2925] hover:bg-[#423e38] text-[#fffdf9] font-bold text-xs px-3.5 py-2 rounded transition">
+                            模範解答・採点基準を見る
+                        </button>
+                    </div>
+
+                    <div id="essay-ans-${item.id}" class="hidden pt-3 border-t border-[#e2dcd0] space-y-3">
+                        <div>
+                            <span class="text-xs font-bold text-[#787165] block mb-1">【採点キーワード】</span>
+                            <div class="flex flex-wrap gap-1.5">${kwHtml}</div>
+                        </div>
+
+                        <div class="bg-[#faf8f4] border border-[#d6cfc2] rounded p-3.5">
+                            <span class="text-xs font-bold text-[#b83b3b] block mb-1">【模範解答】</span>
+                            <p class="text-xs sm:text-sm font-bold text-[#2c2925] leading-relaxed whitespace-pre-line">${item.modelAnswer}</p>
+                        </div>
+
+                        <p class="text-xs text-[#5c564c]"><span class="font-bold text-[#b83b3b]">減点防止ポイント：</span>${item.point}</p>
+
+                        <div class="flex items-center justify-end gap-2 pt-1">
+                            <span class="text-xs text-[#787165]">自己採点：</span>
+                            <button onclick="setEssayStatus(${item.id}, 'weak')" class="text-xs font-bold px-3 py-1.5 rounded border border-[#b83b3b] text-[#b83b3b] hover:bg-[#f9efef]">
+                                要復習
+                            </button>
+                            <button onclick="setEssayStatus(${item.id}, 'ok')" class="text-xs font-bold px-3.5 py-1.5 rounded bg-[#2c2925] text-[#fffdf9] hover:bg-[#423e38]">
+                                完璧に書けた
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function toggleEssayAnswer(id) {
+            const box = document.getElementById('essay-ans-' + id);
+            const btn = document.getElementById('essay-btn-' + id);
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                btn.textContent = '模範解答を隠す';
+                btn.classList.remove('bg-[#2c2925]', 'text-[#fffdf9]');
+                btn.classList.add('bg-[#f4f0e6]', 'text-[#2c2925]');
+            } else {
+                box.classList.add('hidden');
+                btn.textContent = '模範解答・採点基準を見る';
+                btn.classList.add('bg-[#2c2925]', 'text-[#fffdf9]');
+                btn.classList.remove('bg-[#f4f0e6]', 'text-[#2c2925]');
+            }
+        }
+
+        function setEssayStatus(id, status) {
+            essayStatus[id] = status;
+            const okCount = Object.values(essayStatus).filter(v => v === 'ok').length;
+            document.getElementById('essay-ok-count').textContent = okCount;
+            renderEssays();
+        }
+
+        /* =========================================================
+           3. 一問一答フラッシュカード（全24問）
+           ========================================================= */
+        const flashcardData = [
+            { id: 1, unit: 1, unitName: "単元1：医薬品", q: "人間の体にもともと備わっている、病気やけがを治そうとする力を何というか？", a: "自然治癒力", hint: "医薬品はこの自然治癒力を助けるために使われます。" },
+            { id: 2, unit: 1, unitName: "単元1：医薬品", q: "医薬品本来の目的に合った「好ましい働き」と、目的から外れた「好ましくない働き」をそれぞれ何というか？", a: "主作用 と 副作用", hint: "1つの薬の中に、主作用と副作用の両方が同時に含まれています。" },
+            { id: 3, unit: 1, unitName: "単元1：医薬品", q: "錠剤を砕いたりカプセルを開けたりして形を変えてはいけない理由は何か？", a: "溶ける場所や効き始める時間が変わり、効果が損なわれたり害になったりするから", hint: "1錠の中に胃で溶ける成分と腸で溶ける成分が層になっている錠剤などがあります。" },
+            { id: 4, unit: 1, unitName: "単元1：医薬品", q: "医薬品の効き目を決める、体の中（血液中）の医薬品の量のことを何というか？", a: "血中濃度", hint: "多すぎると危険な範囲に入り、少ないと効果がないため、1日の量と回数が決まっています。" },
+            { id: 5, unit: 1, unitName: "単元1：医薬品", q: "アスリートが治療上どうしても禁止物質を使う必要がある場合、申請手続きにより使用が認められる特例制度を何というか？", a: "TUE（治療使用特例）", hint: "世界アンチ・ドーピング機構（WADA）やJADAの規則に基づく制度です。" },
+            { id: 6, unit: 1, unitName: "単元1：医薬品", q: "2026年にラスベガスで開催予定の、薬物によるパフォーマンス向上（ドーピング）を認める競技大会の名称は？", a: "Enhanced Games（エンハンスト・ゲームズ）", hint: "健康被害やフェアプレー精神、若い選手への影響などの観点から賛否両論の議論があります。" },
+            { id: 7, unit: 2, unitName: "単元2：環境への適応", q: "外の気温が変化しても、体温を36.5℃前後に一定に保つ体の働きを何というか？", a: "ホメオスタシス（恒常性）", hint: "環境の変化に体の状態をあわせる働きは「適応」といいます。" },
+            { id: 8, unit: 2, unitName: "単元2：環境への適応", q: "暑いときに顔が赤くなるのは、体温を下げるために体のどのような反応が起きているからか？", a: "皮膚の血管が広がって、体の熱を体外に逃がしているため", hint: "同時に汗をかいて、その蒸発によって体の熱を奪います。" },
+            { id: 9, unit: 2, unitName: "単元2：環境への適応", q: "寒いときに体温を上げるため、皮膚の血管と筋肉にはそれぞれどのような反応が起きるか？", a: "皮膚の血管が収縮し、筋肉が収縮（ふるえ）して熱をつくる", hint: "血管を縮めて熱が逃げるのを防ぎ、震えによって熱を生み出します。" },
+            { id: 10, unit: 2, unitName: "単元2：環境への適応", q: "酸素の薄い高地で生活を続けると、酸素の運搬能力を高めるために血液中の何がふえるか？", a: "赤血球・ヘモグロビン", hint: "高地に着いた直後は、まず呼吸が速くなり心拍数が増えます。" },
+            { id: 11, unit: 2, unitName: "単元2：環境への適応", q: "高山病が重症化すると引き起こされる、命に関わる2つの重い症状は何か？", a: "高地肺水腫 と 脳浮腫", hint: "予防薬には「アセタゾラミド」がありますが、発症したら薬に頼らずすぐ低地へ降ります。" },
+            { id: 12, unit: 2, unitName: "単元2：環境への適応", q: "適応能力の限界を超えたとき、気温が非常に高いと何の危険があり、非常に低いと何の危険があるか？", a: "高い：熱中症 ／ 低い：凍傷・低体温症", hint: "子どもは発汗機能が未発達、高齢者は低下しているため特に注意が必要です。" },
+            { id: 13, unit: 3, unitName: "単元3：快適な環境", q: "体感温度を決める6つの温熱要素のうち、「人間側の要素」2つは何か？", a: "運動量（代謝量：met）と 着衣量（clo）", hint: "環境側の要素4つは「気温・湿度・風速・放射」です。" },
+            { id: 14, unit: 3, unitName: "単元3：快適な環境", q: "労働や運動時の熱中症予防措置に用いられる指標「WBGT」の日本語名称は？", a: "湿球黒球温度（暑さ指数）", hint: "31℃以上で運動は原則中止、28〜31℃で厳重警戒（激しい運動は中止）です。" },
+            { id: 15, unit: 3, unitName: "単元3：快適な環境", q: "温熱的に同等な標準環境の気温（℃）で快適感を表す指標「SET*」の日本語名称は？", a: "標準有効温度", hint: "日本の屋外では27.0℃付近が快適、33.3℃以上で非常に不快とされます。" },
+            { id: 16, unit: 3, unitName: "単元3：快適な環境", q: "学校の「教室・体育館」と「図書閲覧室」で維持すべき照度（ルクス）の基準はそれぞれ何ルクスか？", a: "教室・体育館：300ルクス ／ 図書閲覧室：500ルクス", hint: "製図室や子ども部屋（勉強）はさらに明るい750ルクスです。" },
+            { id: 17, unit: 3, unitName: "単元3：快適な環境", q: "学習する場合の「気温・湿度・気流」の至適範囲をすべて答えよ。", a: "気温17〜28℃、湿度30〜80%、気流0.5m/秒以下", hint: "テストで非常に出やすい3点セットの数値です。" },
+            { id: 18, unit: 4, unitName: "単元4：空気汚染と換気", q: "人が吐く息（呼気）に含まれる酸素と二酸化炭素の割合はそれぞれ約何％か？", a: "酸素：約16% ／ 二酸化炭素：約4%", hint: "吸気（吸う息）は酸素約21%、二酸化炭素約0.04%です。" },
+            { id: 19, unit: 4, unitName: "単元4：空気汚染と換気", q: "二酸化炭素の濃度は、なぜ室内の換気基準として測定されるのか？", a: "他の汚染物質も同時に増加していることを知る「空気の汚れの指標」になるから", hint: "学校環境衛生基準は1500ppm以下、建築物衛生法は1000ppm以下です。" },
+            { id: 20, unit: 4, unitName: "単元4：空気汚染と換気", q: "酸素不足による不完全燃焼で発生する「一酸化炭素（CO）」の性質と、人体に有害な理由は何か？", a: "無色・無臭で、酸素よりも先にヘモグロビンと強く結合するから", hint: "学校環境衛生基準では6ppm以下と定められています。" },
+            { id: 21, unit: 4, unitName: "単元4：空気汚染と換気", q: "気密性の高い住宅の建材や接着剤からホルムアルデヒドなどが揮発し、頭痛やめまいを起こす症状を何というか？", a: "シックハウス症候群", hint: "ホルムアルデヒドの学校環境衛生基準は100µg/㎥以下です。" },
+            { id: 22, unit: 4, unitName: "単元4：空気汚染と換気", q: "かつて断熱材や防音材に使われ、吸い込むと肺線維症・悪性中皮腫・肺がんの原因となる物質は何か？", a: "アスベスト（石綿）", hint: "耐熱性・耐久性に優れていたため過去に使用されました。" },
+            { id: 23, unit: 4, unitName: "単元4：空気汚染と換気", q: "換気扇などの機械を使って行う換気を何というか？（建物の隙間や換気口で行う換気と対比して）", a: "機械換気（隙間や換気口は「自然換気」）", hint: "自然換気と機械換気を組み合わせて効率よく換気します。" },
+            { id: 24, unit: 4, unitName: "単元4：空気汚染と換気", q: "教室の空気の流れをスムーズにする窓の開け方の基本と、中学校教室（40人・180㎥）の1時間あたりの換気回数の目安は？", a: "対角線上の窓を開ける ／ 1時間に約3回", hint: "1か所だけでなく、対角線上の2か所を開けるのがポイントです。" }
+        ];
+
+        let masteredIds = new Set();
+        let filteredCards = [...flashcardData];
+        let currentCardIdx = 0;
+        let isCardFlipped = false;
+
+        function filterFlashcards() {
+            const unitVal = document.getElementById('fc-filter').value;
+            const unmasteredOnly = document.getElementById('fc-unmastered-only').checked;
+            filteredCards = flashcardData.filter(card => {
+                const matchUnit = (unitVal === 'all') || (card.unit === Number(unitVal));
+                const matchMastered = !unmasteredOnly || !masteredIds.has(card.id);
+                return matchUnit && matchMastered;
+            });
+            currentCardIdx = 0;
+            isCardFlipped = false;
+            updateFlashcardUI();
+        }
+
+        function updateFlashcardUI() {
+            const total = flashcardData.length;
+            const mastered = masteredIds.size;
+            document.getElementById('fc-mastered-count').textContent = mastered;
+            document.getElementById('fc-total-count').textContent = total;
+            document.getElementById('fc-progress-bar').style.width = `${(mastered / total) * 100}%`;
+
+            const stage = document.getElementById('fc-stage');
+            const complete = document.getElementById('fc-complete');
+
+            if (filteredCards.length === 0) {
+                stage.classList.add('hidden');
+                complete.classList.remove('hidden');
+                return;
+            }
+            stage.classList.remove('hidden');
+            complete.classList.add('hidden');
+
+            const card = filteredCards[currentCardIdx];
+            const inner = document.getElementById('fc-inner');
+            if (isCardFlipped) inner.classList.add('rotate-y-180');
+            else inner.classList.remove('rotate-y-180');
+
+            document.getElementById('fc-unit-badge').textContent = card.unitName;
+            document.getElementById('fc-index-label').textContent = `${currentCardIdx + 1} / ${filteredCards.length}`;
+            document.getElementById('fc-question').textContent = card.q;
+            document.getElementById('fc-answer').textContent = card.a;
+            document.getElementById('fc-hint').textContent = card.hint;
+
+            const statusBadge = document.getElementById('fc-status-badge');
+            if (masteredIds.has(card.id)) statusBadge.classList.remove('hidden');
+            else statusBadge.classList.add('hidden');
+        }
+
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            updateFlashcardUI();
+        }
+
+        function markFlashcard(isMastered) {
+            if (filteredCards.length === 0) return;
+            const card = filteredCards[currentCardIdx];
+            if (isMastered) masteredIds.add(card.id);
+            else masteredIds.delete(card.id);
+
+            if (document.getElementById('fc-unmastered-only').checked && isMastered) {
+                filterFlashcards();
+            } else {
+                nextFlashcard();
+            }
+        }
+
+        function nextFlashcard() {
+            if (filteredCards.length === 0) return;
+            isCardFlipped = false;
+            currentCardIdx = (currentCardIdx + 1) % filteredCards.length;
+            updateFlashcardUI();
+        }
+
+        function prevFlashcard() {
+            if (filteredCards.length === 0) return;
+            isCardFlipped = false;
+            currentCardIdx = (currentCardIdx - 1 + filteredCards.length) % filteredCards.length;
+            updateFlashcardUI();
+        }
+
+        function resetFlashcards() {
+            masteredIds.clear();
+            document.getElementById('fc-unmastered-only').checked = false;
+            filterFlashcards();
+        }
+
+        /* =========================================================
+           4. 4択クイズ＆数値穴埋め
+           ========================================================= */
+        const quizData = [
+            { unit: 1, unitName: "単元1：医薬品", q: "医薬品の役割の1つである「病気の原因となるものに作用する」医薬品の例として、最も適切なものはどれか？", options: ["解熱鎮痛薬", "抗菌薬", "検査・診断薬", "ワクチン"], answer: 1, explanation: "抗菌薬は病気の原因となる細菌などに作用します。解熱鎮痛薬は「症状をやわらげる」、ワクチンは「予防する」役割です。" },
+            { unit: 1, unitName: "単元1：医薬品", q: "医薬品の使い方と血中濃度に関する説明として、誤っているものはどれか？", options: ["1つの薬の中に、主作用と副作用が同時に含まれている。", "薬が飲みにくいときは、錠剤を細かく砕いて飲むと吸収が良くなり安全である。", "薬の効き目は体内の血中濃度で決まるため、1日の量と回数が定められている。", "血中濃度が高くなりすぎると「危険な範囲」に入り、副作用が強く出ることがある。"], answer: 1, explanation: "錠剤を砕くと溶ける場所や効き始める時間が変わり、効果が損なわれたり害になったりするため勝手に形を変えてはいけません。" },
+            { unit: 1, unitName: "単元1：医薬品", q: "アスリートが治療上どうしても禁止物質を使用する必要がある場合、申請手続きにより使用が認められる制度を何というか？", options: ["WADA（世界アンチ・ドーピング機構）", "WBGT（暑さ指数）", "TUE（治療使用特例）", "SET*（標準有効温度）"], answer: 2, explanation: "治療使用特例（TUE）を申請し認められることで、正当な治療目的での禁止物質の使用が可能になります。" },
+            { unit: 1, unitName: "単元1：医薬品", q: "2026年にラスベガスで開催予定の、薬物によるパフォーマンス向上（ドーピング）を認める競技大会の名称はどれか？", options: ["Enhanced Games（エンハンスト・ゲームズ）", "Olympic Games（オリンピック）", "Fair Pride Games（フェアプライド）", "WADA Championship"], answer: 0, explanation: "Enhanced Games（エンハンスト・ゲームズ）はドーピング容認を掲げた大会で、賛否両論の議論があります。" },
+            { unit: 2, unitName: "単元2：環境への適応", q: "寒いときの体温調節のしくみとして、正しい組み合わせはどれか？", options: ["皮膚の血管が広がり、汗が蒸発して熱を奪う。", "皮膚の血管が収縮し、筋肉が収縮（ふるえ）して熱をつくる。", "皮膚の血管が広がり、筋肉が収縮（ふるえ）して熱をつくる。", "皮膚の血管が収縮し、汗をかいて熱を逃がす。"], answer: 1, explanation: "寒いときは皮膚の血管を収縮させて熱が逃げるのを防ぎ、筋肉をふるえさせて熱をつくります。" },
+            { unit: 2, unitName: "単元2：環境への適応", q: "年齢による発汗機能の特徴として、資料から読み取れる正しい内容はどれか？", options: ["子どもの発汗機能は大人より発達しており、熱中症になりにくい。", "発汗機能は年齢に関係なく一生一定である。", "子どもの発汗機能は未発達であり、高齢になると発汗機能が低下する。", "高齢になると発汗機能が過剰になり、体温が下がりすぎる。"], answer: 2, explanation: "子どもは発汗機能が未発達、高齢者は発汗機能が低下するため、どちらも体温調節が難しく熱中症のリスクが高くなります。" },
+            { unit: 2, unitName: "単元2：環境への適応", q: "酸素の薄い高地で生活を続けると、体へ送る酸素の運搬能力を高めるために血液中の何がふえるか？", options: ["白血球と血小板", "赤血球とヘモグロビン", "インスリンとアドレナリン", "二酸化炭素と窒素"], answer: 1, explanation: "高地に着いた直後は呼吸数と心拍数が増え、生活を続けると酸素を運ぶ赤血球・ヘモグロビンが増加します。" },
+            { unit: 2, unitName: "単元2：環境への適応", q: "高山病の予防や対処に関する説明として、正しいものはどれか？", options: ["過去に高山病にならなかった人は、次回も絶対にならない。", "予防薬「アセタゾラミド」を飲めば、発症しても山に登り続けてよい。", "初日は激しい運動を避けてゆっくり歩き、アルコールは避ける。", "水分をとりすぎると肺水腫になるため、水分は控えるべきである。"], answer: 2, explanation: "高山病予防には初日の休養・ゆっくり歩く・十分な水分補給・禁酒が大切です。発症したら薬に頼らずすぐ低地へ降ります。" },
+            { unit: 3, unitName: "単元3：快適な環境", q: "体感温度を決める6つの温熱要素のうち、「人間側の要素」に分類されるものはどれか？", options: ["気温と湿度", "風速と放射", "運動量（代謝量）と着衣量", "照度と気流"], answer: 2, explanation: "人間側の要素は「運動量（代謝量：met）」と「着衣量（clo）」の2つです。" },
+            { unit: 3, unitName: "単元3：快適な環境", q: "運動に関する熱中症予防指針において、WBGT（暑さ指数）が何℃以上になると「運動は原則中止」となるか？", options: ["21℃以上", "25℃以上", "28℃以上", "31℃以上"], answer: 3, explanation: "WBGT 31℃以上で「危険（運動は原則中止）」、28〜31℃で「厳重警戒（激しい運動は中止）」です。" },
+            { unit: 3, unitName: "単元3：快適な環境", q: "学校の施設における明るさ（照度）の基準として、正しい組み合わせはどれか？", options: ["教室・体育館：300ルクス ／ 図書閲覧室：500ルクス", "教室・体育館：500ルクス ／ 図書閲覧室：300ルクス", "昇降口・廊下：300ルクス ／ 製図室：500ルクス", "階段：75ルクス ／ トイレ：750ルクス"], answer: 0, explanation: "昇降口・廊下100lx、階段150lx、トイレ200lx、教室・体育館300lx、図書閲覧室500lx、製図室750lxです。" },
+            { unit: 3, unitName: "単元3：快適な環境", q: "学習する場合の「気温・湿度・気流」の至適範囲として、正しいものはどれか？", options: ["気温 10〜20℃、湿度 20〜50%、気流 1.5m/秒以下", "気温 17〜28℃、湿度 30〜80%、気流 0.5m/秒以下", "気温 22〜32℃、湿度 50〜90%、気流 2.0m/秒以下", "気温 18〜25℃、湿度 40〜60%、気流 1.0m/秒以下"], answer: 1, explanation: "学習の至適範囲は「気温17〜28℃、湿度30〜80%、気流0.5m/秒以下」です。" },
+            { unit: 4, unitName: "単元4：空気汚染と換気", q: "人が吸う息（吸気）と吐く息（呼気）の成分変化として、正しいものはどれか？", options: ["酸素は21%から16%に減り、二酸化炭素は0.04%から4%に増える。", "酸素は16%から21%に増え、二酸化炭素は4%から0.04%に減る。", "酸素は21%のまま変わらず、二酸化炭素だけが4%に増える。", "酸素は21%から4%に減り、二酸化炭素は0.04%から16%に増える。"], answer: 0, explanation: "呼吸によって酸素は21%→16%に減少し、二酸化炭素は0.04%→4%（約100倍）に増加します。" },
+            { unit: 4, unitName: "単元4：空気汚染と換気", q: "二酸化炭素の基準値について、「学校環境衛生基準」と「建築物衛生法」の正しい組み合わせはどれか？", options: ["学校：1000ppm以下 ／ 建築物衛生法：1500ppm以下", "学校：1500ppm以下 ／ 建築物衛生法：1000ppm以下", "学校：6ppm以下 ／ 建築物衛生法：100ppm以下", "学校：1500ppm以下 ／ 建築物衛生法：3000ppm以下"], answer: 1, explanation: "学校環境衛生基準は1500ppm以下、建築物衛生法では1000ppm以下と定められています。" },
+            { unit: 4, unitName: "単元4：空気汚染と換気", q: "一酸化炭素（CO）が人体に極めて危険である理由として、最も適切なものはどれか？", options: ["刺激臭が強く、のどの粘膜を溶かすため。", "空気より非常に重く、床にたまって爆発しやすいため。", "無色・無臭で気づきにくく、酸素よりも先にヘモグロビンと強く結合するため。", "皮膚から吸収され、骨を溶かす作用があるため。"], answer: 2, explanation: "一酸化炭素は無色・無臭で、酸素よりも先にヘモグロビンと強く結合するため、全身が酸素欠乏となり死に至ります。" },
+            { unit: 4, unitName: "単元4：空気汚染と換気", q: "かつて断熱材や防音材に使われ、吸い込むと「肺線維症」「悪性中皮腫」「肺がん」の原因となる物質はどれか？", options: ["ホルムアルデヒド", "アスベスト（石綿）", "トルエン", "アセタゾラミド"], answer: 1, explanation: "アスベスト（石綿）は悪性中皮腫や肺線維症などの原因となります。" }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let unitStats = {};
+
+        function initQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            unitStats = {
+                1: { name: "単元1：医薬品", correct: 0, total: 0 },
+                2: { name: "単元2：環境への適応", correct: 0, total: 0 },
+                3: { name: "単元3：快適な環境", correct: 0, total: 0 },
+                4: { name: "単元4：空気汚染と換気", correct: 0, total: 0 }
+            };
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const qObj = quizData[currentQuizIdx];
+            document.getElementById('quiz-unit-tag').textContent = qObj.unitName;
+            document.getElementById('quiz-counter').textContent = `第 ${currentQuizIdx + 1} 問 / ${quizData.length}`;
+            document.getElementById('quiz-question').textContent = qObj.q;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-opt-btn w-full text-left p-3.5 rounded border border-[#d6cfc2] bg-[#faf8f4] hover:border-[#2c2925] text-xs sm:text-sm font-bold text-[#2c2925] transition flex items-start gap-2.5";
+                btn.innerHTML = `<span class="text-[#787165]">${['ア','イ','ウ','エ'][idx]}.</span><span>${optText}</span>`;
+                btn.onclick = () => selectQuizAnswer(idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+        }
+
+        function selectQuizAnswer(selectedIdx) {
+            const qObj = quizData[currentQuizIdx];
+            const isCorrect = (selectedIdx === qObj.answer);
+
+            unitStats[qObj.unit].total++;
+            if (isCorrect) {
+                quizScore++;
+                unitStats[qObj.unit].correct++;
+            }
+
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-[#2c2925]');
+                if (idx === qObj.answer) {
+                    btn.classList.add('border-[#2c2925]', 'bg-[#f4f0e6]');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.add('border-[#b83b3b]', 'bg-[#f9efef]', 'text-[#b83b3b]');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const fbBox = document.getElementById('quiz-feedback');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+            const fbText = document.getElementById('quiz-feedback-text');
+            const nextBtn = document.getElementById('quiz-next-btn');
+
+            fbBox.classList.remove('hidden', 'bg-[#f4f0e6]', 'border-[#2c2925]', 'bg-[#f9efef]', 'border-[#b83b3b]');
+            if (isCorrect) {
+                fbBox.classList.add('bg-[#f4f0e6]', 'border-[#2c2925]');
+                fbTitle.textContent = '正解！';
+                fbTitle.className = 'font-bold text-[#2c2925]';
+            } else {
+                fbBox.classList.add('bg-[#f9efef]', 'border-[#b83b3b]');
+                fbTitle.textContent = `不正解（正解：${['ア','イ','ウ','エ'][qObj.answer]}）`;
+                fbTitle.className = 'font-bold text-[#b83b3b]';
+            }
+            fbText.textContent = qObj.explanation;
+
+            nextBtn.textContent = (currentQuizIdx === quizData.length - 1) ? '結果を見る' : '次の問題へ →';
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIdx < quizData.length - 1) {
+                currentQuizIdx++;
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-active-box').classList.add('hidden');
+            document.getElementById('quiz-result-box').classList.remove('hidden');
+
+            document.getElementById('quiz-score').textContent = quizScore;
+            const rate = quizScore / quizData.length;
+            let msg = "";
+            if (rate === 1) msg = "満点です。記述トレーニングで仕上げましょう。";
+            else if (rate >= 0.75) msg = "よくできています。間違えた問題だけ確認しましょう。";
+            else msg = "講義ノートでもう一度流れをおさらいしましょう。";
+            document.getElementById('quiz-rank-msg').textContent = msg;
+
+            const breakdownEl = document.getElementById('quiz-unit-breakdown');
+            breakdownEl.innerHTML = '';
+            Object.values(unitStats).forEach(st => {
+                const uRate = Math.round((st.correct / st.total) * 100);
+                breakdownEl.innerHTML += `
+                    <div class="bg-[#faf8f4] p-2.5 rounded border border-[#e2dcd0] flex items-center justify-between">
+                        <span class="font-bold text-[#2c2925]">${st.name}</span>
+                        <span class="font-bold ${uRate < 75 ? 'text-[#b83b3b]' : 'text-[#2c2925]'}">${st.correct} / ${st.total} (${uRate}%)</span>
+                    </div>
+                `;
+            });
+        }
+
+        function gradeDrill() {
+            const selects = document.querySelectorAll('.drill-select');
+            let correctCount = 0;
+
+            selects.forEach(sel => {
+                const ans = sel.getAttribute('data-answer');
+                sel.classList.remove('bg-[#faf8f4]', 'border-[#d6cfc2]', 'bg-[#e3efe3]', 'border-[#4a7c4a]', 'bg-[#f9efef]', 'border-[#b83b3b]');
+                if (sel.value === ans) {
+                    correctCount++;
+                    sel.classList.add('bg-[#e3efe3]', 'border-[#4a7c4a]');
+                } else {
+                    sel.classList.add('bg-[#f9efef]', 'border-[#b83b3b]');
+                }
+            });
+
+            const badge = document.getElementById('drill-score-badge');
+            badge.classList.remove('hidden');
+            document.getElementById('drill-score-num').textContent = correctCount;
+            document.getElementById('drill-total-num').textContent = selects.length;
+        }
+
+        function resetDrill() {
+            const selects = document.querySelectorAll('.drill-select');
+            selects.forEach(sel => {
+                sel.value = "";
+                sel.classList.remove('bg-[#e3efe3]', 'border-[#4a7c4a]', 'bg-[#f9efef]', 'border-[#b83b3b]');
+                sel.classList.add('bg-[#faf8f4]', 'border-[#d6cfc2]');
+            });
+            document.getElementById('drill-score-badge').classList.add('hidden');
+        }
+
+        window.onload = function() {
+            renderEssays();
+            updateFlashcardUI();
+            initQuiz();
+        };
+    </script>
+</body>
+</html>

@@ -471,3 +471,57 @@ textarea:focus-visible {
     width: 20px;
     height: 20px;
 }
+
+.coordinate-panel {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(28, 52, 84, 0.035);
+}
+
+.coordinate-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.coordinate-title-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+}
+
+#coordinateCount {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+#coordinateOutput {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    max-height: 250px;
+    padding: 10px;
+    resize: vertical;
+    color: var(--text);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.coordinate-copy-btn {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}

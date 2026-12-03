@@ -372,7 +372,7 @@ return;
 }
 
 const before = getSnapshot();
-const newPixels = Array(newWidth * newHeight).fill(null);
+const newPixels = Array(newWidth * newHeight).fill("#000000");
 
 for (let y = 0; y < Math.min(height, newHeight); y++) {
 for (let x = 0; x < Math.min(width, newWidth); x++) {

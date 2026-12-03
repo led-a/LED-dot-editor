@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>保健体育 2学期期末考査 ノート＆記述対策</title>
+    <title>保健体育 2学期</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,13 +88,13 @@
         <nav class="bg-[#f4f0e6] border-t border-[#e2dcd0]">
             <div class="max-w-4xl mx-auto px-2 flex overflow-x-auto no-scrollbar">
                 <button onclick="switchTab('notebook')" id="tab-notebook" class="nav-tab flex-1 min-w-[110px] py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-[#2c2925] text-[#2c2925] transition">
-                    1. 講義ノート
+                    1. 内容まとめ
                 </button>
                 <button onclick="switchTab('essay')" id="tab-essay" class="nav-tab flex-1 min-w-[125px] py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#787165] hover:text-[#2c2925] transition">
                     2. 記述トレーニング
                 </button>
                 <button onclick="switchTab('redsheet')" id="tab-redsheet" class="nav-tab flex-1 min-w-[110px] py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#787165] hover:text-[#2c2925] transition">
-                    3. 赤シート暗記
+                    3. 赤シート笑暗記
                 </button>
                 <button onclick="switchTab('flashcard')" id="tab-flashcard" class="nav-tab flex-1 min-w-[100px] py-2.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#787165] hover:text-[#2c2925] transition">
                     4. 一問一答
@@ -110,13 +110,13 @@
     <main class="max-w-4xl mx-auto px-4 pt-6">
 
         <!-- ========================================================= -->
-        <!-- 1. 講義ノート（要点まとめ＋詳細アコーディオン）            -->
+        <!-- 1. 内容まとめ（要点まとめ＋詳細アコーディオン）            -->
         <!-- ========================================================= -->
         <section id="view-notebook" class="mode-view space-y-5">
             <div class="bg-[#fffdf9] p-4 sm:p-5 rounded-lg border border-[#e2dcd0] space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-base font-bold text-[#2c2925]">講義ノート（全4単元 要点まとめ）</h2>
+                        <h2 class="text-base font-bold text-[#2c2925]">内容まとめ（全4単元 要点まとめ）</h2>
                         <p class="text-xs text-[#5c564c] mt-0.5">まずは各単元の超要点で全体像をつかみ、必要な単元だけ「詳細を表示」を開いて確認できます。</p>
                     </div>
                     <button id="toggle-all-notes-btn" onclick="toggleAllNoteDetails()" class="text-xs font-bold px-3.5 py-1.5 rounded border border-[#2c2925] bg-[#faf8f4] text-[#2c2925] hover:bg-[#efeae0] transition">
@@ -548,13 +548,13 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- 3. 赤シート暗記                                           -->
+        <!-- 3. 赤シート笑暗記                                           -->
         <!-- ========================================================= -->
         <section id="view-redsheet" class="mode-view hidden space-y-5">
             <div class="bg-[#fffdf9] p-4 rounded-lg border border-[#e2dcd0] flex flex-wrap items-center justify-between gap-2">
-                <p class="text-xs sm:text-sm text-[#5c564c]">右上の「赤シート」をONにすると赤文字が隠れます。隠れた部分はタップで個別にのぞき見できます。</p>
+                <p class="text-xs sm:text-sm text-[#5c564c]">右上の「赤シート笑」をONにすると赤文字が隠れます。隠れた部分はタップで個別にのぞき見できます。</p>
                 <button onclick="toggleRedSheet()" class="text-xs font-bold px-3 py-1.5 rounded border border-[#b83b3b] text-[#b83b3b] hover:bg-[#f9efef]">
-                    赤シート ON / OFF 切替
+                    赤シート笑 ON / OFF 切替
                 </button>
             </div>
 
@@ -876,7 +876,7 @@
 
     <script>
         /* =========================================================
-           1. タブ切り替え＆赤シート機能
+           1. タブ切り替え＆赤シート笑機能
            ========================================================= */
         function switchTab(mode) {
             document.querySelectorAll('.mode-view').forEach(el => el.classList.add('hidden'));
@@ -901,7 +901,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /* 講義ノート詳細アコーディオン開閉 */
+        /* 内容まとめ詳細アコーディオン開閉 */
         const noteButtonLabels = {
             1: '詳細を表示（5つの役割表・図解解説・記述の狙い目）',
             2: '詳細を表示（体温調節対比・高山病の予防と対処・環境工夫）',
@@ -968,13 +968,13 @@
                 document.body.classList.add('red-sheet-active');
                 btn.classList.remove('bg-[#fffdf9]', 'text-[#b83b3b]');
                 btn.classList.add('bg-[#b83b3b]', 'text-[#fffdf9]');
-                label.textContent = '赤シート：ON';
+                label.textContent = '赤シート笑：ON';
             } else {
                 document.body.classList.remove('red-sheet-active');
                 document.querySelectorAll('.red-sheet-word').forEach(w => w.classList.remove('peek'));
                 btn.classList.add('bg-[#fffdf9]', 'text-[#b83b3b]');
                 btn.classList.remove('bg-[#b83b3b]', 'text-[#fffdf9]');
-                label.textContent = '赤シート：OFF';
+                label.textContent = '赤シート笑：OFF';
             }
         }
 
@@ -1477,7 +1477,7 @@
             let msg = "";
             if (rate === 1) msg = "満点です。記述トレーニングで仕上げましょう。";
             else if (rate >= 0.75) msg = "よくできています。間違えた問題だけ確認しましょう。";
-            else msg = "講義ノートでもう一度流れをおさらいしましょう。";
+            else msg = "内容まとめでもう一度流れをおさらいしましょう。";
             document.getElementById('quiz-rank-msg').textContent = msg;
 
             const breakdownEl = document.getElementById('quiz-unit-breakdown');
